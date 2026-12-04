@@ -111,7 +111,7 @@ export const branches: BranchConfig[] = [
     introTitle: "Eén vlucht laat zien wat tien losse shots niet vertellen.",
     introParagraphs: [
       "Een FPV-drone vliegt waar een gewone drone niet komt: laag over het publiek, door deuren en hallen en vlak langs een attractie. Zo neemt u de kijker in één doorlopende shot mee door uw locatie of event. Ideaal als opener van een aftermovie, als blikvanger op social media of als losse video voor uw website.",
-      "Ivan heeft de Europese vliegbewijzen A1, A2 en A3 en is op de hoogte van de regelgeving rondom dronevliegen. Vooraf bespreken wij wat u wilt laten zien en wat volgens de regels en op uw locatie mogelijk is. Wij vliegen bij events, festivals, pretparken en bedrijfslocaties, als losse opdracht of als aanvulling op foto en video.",
+      "Ivan heeft de Europese vliegbewijzen A1, A2 en A3 en is op de hoogte van de regelgeving rondom dronevliegen. Vooraf bespreken wij wat u wilt laten zien en wat volgens de regels en op uw locatie mogelijk is. Buiten is vliegen ook afhankelijk van het weer: bij harde wind, regen of mist vliegen wij niet. Wij vliegen bij events, festivals, pretparken en bedrijfslocaties, als losse opdracht of als aanvulling op foto en video.",
     ],
     deliverables: [
       "One-shot vluchten door gebouwen, hallen en locaties",
@@ -137,7 +137,7 @@ export const branches: BranchConfig[] = [
         {
           when: "Op de dag",
           title: "Vliegen",
-          text: "Wij vliegen de route meerdere keren, zodat er altijd een vloeiende, bruikbare take tussen zit.",
+          text: "Als het weer het toelaat, vliegen wij de route meerdere keren, zodat er altijd een vloeiende, bruikbare take tussen zit.",
         },
         {
           when: "Na de opname",
@@ -156,6 +156,11 @@ export const branches: BranchConfig[] = [
         question: "Mogen jullie overal vliegen?",
         answer:
           "Niet overal. Ivan heeft de vliegbewijzen A1, A2 en A3 en kent de regelgeving rondom dronevliegen. Wij bespreken vooraf wat volgens de regels en op uw locatie mogelijk is, en stemmen af met de locatie en eventuele beveiliging.",
+      },
+      {
+        question: "Is vliegen afhankelijk van het weer?",
+        answer:
+          "Ja. Bij harde wind, regen of mist vliegen wij buiten niet, voor de veiligheid en de kwaliteit van de beelden. Wij houden de weersverwachting vooraf in de gaten en spreken samen een uitwijkmoment of alternatief af. Binnen vliegen is niet afhankelijk van het weer.",
       },
       {
         question: "Kunnen jullie ook binnen vliegen?",

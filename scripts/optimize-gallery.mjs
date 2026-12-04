@@ -9,7 +9,6 @@ const projectRoot = path.resolve(__dirname, "..");
 // Album folders that map 1:1 from gallery-incoming to public/gallery.
 const ALBUMS = [
   "zakelijk",
-  "feesten",
   "festivals",
   "pretparken",
 ];

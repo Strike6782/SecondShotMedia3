@@ -11,6 +11,8 @@ export type PortfolioYoutubeVideo = {
   note?: string;
   /** Own thumbnail under public/, e.g. "/images/thumbs/dakaccent.jpg". Defaults to YouTube's thumbnail. */
   thumbnail?: string;
+  /** Reserved spot for a video that is not online yet. Fill in the id and remove this flag once it is. */
+  comingSoon?: boolean;
   branches: string[];
   featuredOnHomepage?: boolean;
   /** Position on the homepage (1 = first). */
@@ -89,6 +91,7 @@ function toBranchVideo(video: PortfolioYoutubeVideo): BranchVideo {
     type: video.type,
     note: video.note,
     thumbnail: video.thumbnail,
+    comingSoon: video.comingSoon || !video.id,
   };
 }
 
@@ -102,7 +105,7 @@ export function getYoutubeVideosForBranch(branchSlug: string): BranchVideo[] {
 /** Returns curated YouTube/Vimeo videos for the homepage. */
 export function getFeaturedYoutubeVideos(): BranchVideo[] {
   return getPortfolio()
-    .youtubeVideos.filter((video) => video.featuredOnHomepage)
+    .youtubeVideos.filter((video) => video.featuredOnHomepage && video.id && !video.comingSoon)
     .sort((a, b) => (a.homepageOrder ?? 99) - (b.homepageOrder ?? 99))
     .map(toBranchVideo);
 }

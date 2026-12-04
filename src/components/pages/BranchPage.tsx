@@ -93,19 +93,21 @@ export async function BranchPage({ branch }: BranchPageProps) {
         )}
       </section>
 
-      {galleryImages.length > 0 && (
+      {(galleryImages.length > 0 || reels.length > 0 || videos.length > 0) && (
         <section className="bg-muted py-20 md:py-28" aria-labelledby="werk-heading">
           <div className="container max-w-screen-2xl">
             <h2 id="werk-heading" className="display mb-12 text-5xl sm:text-6xl">
               Recent werk
             </h2>
-            <Gallery
-              images={galleryImages}
-              layout="grid"
-              className={columns === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}
-            />
+            {galleryImages.length > 0 && (
+              <Gallery
+                images={galleryImages}
+                layout="grid"
+                className={columns === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}
+              />
+            )}
             {reels.length > 0 && (
-              <div className="mt-20">
+              <div className={galleryImages.length > 0 ? "mt-20" : undefined}>
                 <h3 className="heading mb-8 text-3xl">Reels</h3>
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                   {reels.map((reel) => (
@@ -126,7 +128,7 @@ export async function BranchPage({ branch }: BranchPageProps) {
               </div>
             )}
             {videos.length > 0 && (
-              <div className="mt-20">
+              <div className={galleryImages.length > 0 || reels.length > 0 ? "mt-20" : undefined}>
                 <h3 className="heading mb-8 text-3xl">Video</h3>
                 <VideoGrid videos={videos} />
               </div>

@@ -36,29 +36,30 @@ export const branches: BranchConfig[] = [
   {
     slug: "zakelijke-evenementen",
     href: "/zakelijke-evenementen/",
-    title: "Zakelijke events",
+    title: "Zakelijke events en bedrijfsfeesten",
     navLabel: "Zakelijk",
-    seoTitle: "Fotograaf voor beurzen en congressen",
+    seoTitle: "Fotograaf voor zakelijke events en bedrijfsfeesten",
     seoDescription:
-      "Foto en video voor beurzen, congressen en seminars: sprekers, standbezoek en netwerkmomenten. Eerste selectie dezelfde dag, album binnen 24 uur.",
-    summary: "Beurzen, congressen en seminars. Sprekers, standbezoek en netwerkmomenten, op tijd voor uw persbericht.",
-    heroTitle: "Foto en video voor zakelijke events",
+      "Foto en video voor beurzen, congressen, personeelsfeesten en jubilea. Sprekers, netwerkmomenten en de volle dansvloer. Eerste selectie dezelfde dag, album binnen 24 uur.",
+    summary:
+      "Beurzen, congressen, personeelsfeesten en jubilea. Van de sprekers overdag tot de volle dansvloer 's avonds.",
+    heroTitle: "Foto en video voor zakelijke events en bedrijfsfeesten",
     heroSubtitle:
-      "Beurzen, congressen, conferenties en seminars. Rustig en zonder flits vastgelegd, met de eerste beelden nog dezelfde dag.",
+      "Beurzen, congressen, seminars, personeelsfeesten, jubilea en awards. Rustig en zonder flits vastgelegd, met de eerste beelden nog dezelfde dag.",
     heroImage: "/gallery/zakelijk/WoTS-Overzicht---Second-Shot-Media---5.jpg",
     heroImageAlt: "Volle beurshal tijdens vakbeurs WoTS 2026 in de Jaarbeurs Utrecht",
     introTitle: "Het event duurt een dag. De beelden gebruikt u het hele jaar.",
     introParagraphs: [
-      "In het verslag, op LinkedIn, in de nieuwsbrief en bij het werven van sprekers, exposanten en sponsors voor de volgende editie. Daarom leggen wij niet alleen de volle zaal vast, maar ook de gesprekken, de stands en de details.",
-      "Vooraf nemen wij het programma met u door en bepalen wij per onderdeel wat belangrijk is. Bij meerdere zalen of hallen tegelijk zetten wij per locatie een fotograaf in, met één aanspreekpunt voor u. Wij werken onder andere in de Jaarbeurs in Utrecht en op eventlocaties door heel Nederland.",
+      "In het verslag, op LinkedIn, in de nieuwsbrief, op het intranet en bij het werven van sprekers, exposanten, sponsors en nieuwe collega's. Daarom leggen wij niet alleen de volle zaal vast, maar ook de gesprekken, de stands, de speeches en de spontane momenten op de dansvloer.",
+      "Vooraf nemen wij het programma en uw huisstijl met u door en bepalen wij per onderdeel wat belangrijk is. Bij meerdere zalen of hallen tegelijk zetten wij per locatie een fotograaf in, met één aanspreekpunt voor u. Ook in donkere zalen en tijdens avondprogramma's leveren wij scherpe, sfeervolle beelden. Wij werken onder andere in de Jaarbeurs in Utrecht en op eventlocaties door heel Nederland.",
     ],
     deliverables: [
       "Sprekers op het podium en tijdens vragenrondes",
       "Standbezoek en gesprekken op de beursvloer",
       "Netwerkmomenten, workshops en sponsors",
+      "Speeches, uitreikingen en de volle dansvloer bij bedrijfsfeesten",
       "Eerste selectie dezelfde dag, volledig album binnen 24 uur",
-      "Recapvideo, sprekershighlights en interviews",
-      "Mappen per zaal, hal of stand op verzoek",
+      "Recapvideo, aftermovie, sprekershighlights en interviews",
     ],
     faqs: [
       {
@@ -77,41 +78,6 @@ export const branches: BranchConfig[] = [
           "Ja, als u dat wilt. In het voorstel leggen wij vast wie de beelden mag gebruiken. Op verzoek leveren wij mappen per stand of sponsor.",
       },
       {
-        question: "Hoe ver vooruit moet ik boeken?",
-        answer:
-          "Neem zo snel mogelijk contact op. Dan is er genoeg tijd om in alle rust te briefen en een team samen te stellen.",
-      },
-    ],
-  },
-  {
-    slug: "bedrijfsfeesten-en-galas",
-    href: "/bedrijfsfeesten-en-galas/",
-    title: "Bedrijfsfeesten en gala's",
-    navLabel: "Feesten en gala's",
-    seoTitle: "Fotograaf voor bedrijfsfeesten en gala's",
-    seoDescription:
-      "Foto en video voor personeelsfeesten, jubilea, awards en galadiners. Spontane avondbeelden voor employer branding en interne communicatie.",
-    summary: "Personeelsfeesten, jubilea, awards en galadiners. De avond zoals hij echt was.",
-    heroTitle: "Foto en video voor bedrijfsfeesten en gala's",
-    heroSubtitle:
-      "Personeelsfeesten, jubilea, awards, galadiners en kerstfeesten. Beelden die laten zien hoe het is om bij uw organisatie te werken.",
-    heroImage: "/gallery/feesten/Gala-Codex---Second-Shot-Media-72.jpg",
-    heroImageAlt: "Gasten op de dansvloer tijdens een gala",
-    introTitle: "Geen rij geposeerde groepsfoto's, maar hoe de avond echt was.",
-    introParagraphs: [
-      "Wij bewegen tussen de gasten en leggen de momenten vast die mensen later terugzoeken: de ontvangst, de speech, de uitreiking, de volle dansvloer en de gesprekken aan de bar. Groepsfoto's maken wij natuurlijk ook, als u dat wilt.",
-      "Vooraf bespreken wij uw huisstijl en waar de beelden voor zijn: intranet, LinkedIn, een vacaturecampagne of de uitnodiging voor volgend jaar. Ook in donkere zalen en tijdens avondprogramma's leveren wij scherpe, sfeervolle beelden.",
-    ],
-    deliverables: [
-      "Ontvangst, aankleding en de rode loper",
-      "Speeches, uitreikingen en optredens",
-      "De volle dansvloer en spontane momenten",
-      "Groepsfoto's of een fotomoment op verzoek",
-      "Eerste selectie dezelfde dag, album binnen 24 uur via een deelbare link",
-      "Aftermovie voor intranet, LinkedIn of de volgende editie",
-    ],
-    faqs: [
-      {
         question: "Wat als collega's niet op de foto willen?",
         answer:
           "Dat respecteren wij. Wie niet op de foto wil, kan dat aangeven bij de fotograaf. Foto's verwijderen wij achteraf op verzoek.",
@@ -122,9 +88,84 @@ export const branches: BranchConfig[] = [
           "Ja. Stuur ons vooraf uw huisstijl en eventueel voorbeeldbeelden. Wij stemmen de kleurbewerking en de selectie daarop af.",
       },
       {
-        question: "Werken jullie ook bij weinig licht?",
+        question: "Hoe ver vooruit moet ik boeken?",
         answer:
-          "Ja. Wij hebben veel ervaring met diners, feesten en uitreikingen in donkere zalen, en werken waar mogelijk zonder flits.",
+          "Neem zo snel mogelijk contact op. Dan is er genoeg tijd om in alle rust te briefen en een team samen te stellen.",
+      },
+    ],
+  },
+  {
+    slug: "fpv-drone",
+    href: "/fpv-drone/",
+    title: "FPV-drone",
+    navLabel: "FPV-drone",
+    seoTitle: "FPV-drone voor events, pretparken en locaties",
+    seoDescription:
+      "FPV-dronevideo voor events, festivals, pretparken en bedrijfslocaties. Vloeiende vluchten door hallen, over terreinen en door attracties, in één shot.",
+    summary: "Vloeiende vluchten door uw locatie, over het terrein of door een attractie, in één shot.",
+    heroTitle: "FPV-dronevideo die blijft hangen",
+    heroSubtitle:
+      "Vloeiende vluchten door een beurshal, over een festivalterrein, langs een vuurwerkshow of dwars door een attractie. Beelden die met een gewone camera niet lukken.",
+    heroImage: "/images/fpv-drone.jpg",
+    heroImageAlt: "Ivan met FPV-bril en drone",
+    introTitle: "Eén vlucht laat zien wat tien losse shots niet vertellen.",
+    introParagraphs: [
+      "Een FPV-drone vliegt waar een gewone drone niet komt: laag over het publiek, door deuren en hallen en vlak langs een attractie. Zo neemt u de kijker in één doorlopende shot mee door uw locatie of event. Ideaal als opener van een aftermovie, als blikvanger op social media of als losse video voor uw website.",
+      "Vooraf bespreken wij wat u wilt laten zien en wat volgens de regels en op uw locatie mogelijk is. Wij vliegen bij events, festivals, pretparken en bedrijfslocaties, als losse opdracht of als aanvulling op foto en video.",
+    ],
+    deliverables: [
+      "One-shot vluchten door gebouwen, hallen en locaties",
+      "Vluchten over festivalterreinen, podia en publiek",
+      "On-ride shots door en langs attracties",
+      "Dronebeelden van vuurwerk- en lichtshows",
+      "Losse FPV-video of verwerkt in uw aftermovie",
+      "Vooraf afgestemd op regels, veiligheid en locatie",
+    ],
+    process: {
+      title: "Zo werkt een FPV-opname",
+      steps: [
+        {
+          when: "Vooraf",
+          title: "Plan en route",
+          text: "Wij bespreken wat u wilt laten zien en stippelen een route uit die past bij uw locatie.",
+        },
+        {
+          when: "Vooraf",
+          title: "Regels en veiligheid",
+          text: "Wij controleren wat op uw locatie is toegestaan en maken afspraken over veiligheid en publiek.",
+        },
+        {
+          when: "Op de dag",
+          title: "Vliegen",
+          text: "Wij vliegen de route meerdere keren, zodat er altijd een vloeiende, bruikbare take tussen zit.",
+        },
+        {
+          when: "Na de opname",
+          title: "Montage",
+          text: "U ontvangt een gemonteerde video, liggend of verticaal, of de beelden verwerkt in uw aftermovie.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Wat is het verschil met een gewone drone?",
+        answer:
+          "Een gewone drone filmt vooral rustig van bovenaf. Een FPV-drone is wendbaar en vliegt dichtbij: door ruimtes, laag over een terrein of langs een attractie, in één vloeiende beweging.",
+      },
+      {
+        question: "Mogen jullie overal vliegen?",
+        answer:
+          "Niet overal. Wij bespreken vooraf wat volgens de regels en op uw locatie mogelijk is, en stemmen af met de locatie en eventuele beveiliging.",
+      },
+      {
+        question: "Kunnen jullie ook binnen vliegen?",
+        answer:
+          "Ja. Juist binnen, bijvoorbeeld door een beurshal, fabriek of kantoor, levert FPV bijzondere beelden op.",
+      },
+      {
+        question: "Kan FPV gecombineerd worden met foto en video?",
+        answer:
+          "Ja. FPV is los te boeken of als aanvulling op een foto- en videoreportage, bijvoorbeeld als opener van uw aftermovie.",
       },
     ],
   },
@@ -135,17 +176,18 @@ export const branches: BranchConfig[] = [
     navLabel: "Festivals",
     seoTitle: "Festivalfotograaf en aftermovie",
     seoDescription:
-      "Fotografie, aftermovies en FPV-dronebeelden voor festivals, stadsevenementen en grote internationale events. Ervaring met events tot 50.000 bezoekers.",
-    summary: "Podium, publiek en sfeer, van stadsfeest tot internationaal event.",
+      "Fotografie, aftermovies en FPV-dronebeelden voor festivals, stadsevenementen, gala's en grote internationale events. Ervaring met events tot 50.000 bezoekers.",
+    summary: "Podium, publiek en sfeer, van stadsfeest en gala tot internationaal event.",
     heroTitle: "Foto en video voor festivals",
     heroSubtitle:
-      "Podium, publiek en de momenten ertussen. Voor festivals, stadsevenementen en grote internationale events.",
+      "Podium, publiek en de momenten ertussen. Voor festivals, stadsevenementen, gala's en grote internationale events.",
     heroImage: "/gallery/festivals/Koningsdag-Hof---Second-Shot-Media-20250425-3.jpg",
     heroImageAlt: "Overzicht van een vol plein tijdens Koningsdag op het Hof in Amersfoort",
     introTitle: "De energie van een festival houdt u alleen vast als de beelden snel online staan.",
     introParagraphs: [
       "Daarom ontvangt u na de eerste festivaldag al een selectie van de sterkste beelden. Zo kunt u posten terwijl bezoekers nog napraten, en de voorverkoop voor de volgende editie starten met beelden van deze.",
       "Wij werkten op events tot 50.000 bezoekers, van Koningsdag en Bevrijdingsdag in Amersfoort tot grote internationale meerdaagse evenementen zoals Spejdernes Lejr in Denemarken en de World Scout Jamboree in Zuid-Korea. Bij meerdere podia werken onze fotografen met vaste stijlafspraken, zodat het geheel als één verhaal oogt.",
+      "Ook gala's en avondevenementen leggen wij vast: van de rode loper en de ontvangst tot de volle dansvloer. Ook in donkere zalen leveren wij scherpe, sfeervolle beelden.",
     ],
     deliverables: [
       "Eerste selectie na de eerste festivaldag",
@@ -174,7 +216,7 @@ export const branches: BranchConfig[] = [
       {
         question: "Hoe groot zijn de events waar jullie werken?",
         answer:
-          "Van stadsfeesten tot internationale events met tienduizenden bezoekers. Ivan werkte onder andere op de World Scout Jamboree in Zuid-Korea.",
+          "Van stadsfeesten en gala's tot internationale events met tienduizenden bezoekers. Ivan werkte onder andere op de World Scout Jamboree in Zuid-Korea.",
       },
     ],
   },

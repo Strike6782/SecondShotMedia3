@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "/",
     "/zakelijke-evenementen/",
-    "/bedrijfsfeesten-en-galas/",
+    "/fpv-drone/",
     "/festivals/",
     "/pretparken/",
     "/werkwijze/",

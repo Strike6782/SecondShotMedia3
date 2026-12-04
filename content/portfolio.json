@@ -25,6 +25,33 @@
       "homepageOrder": 2
     },
     {
+      "id": "4VctvA3SmZA",
+      "title": "Zakelijk event (titel aanpassen)",
+      "type": "youtube",
+      "branches": [
+        "zakelijke-evenementen"
+      ],
+      "featuredOnHomepage": false
+    },
+    {
+      "id": "aNZTnpKJAdg",
+      "title": "Zakelijk event (titel aanpassen)",
+      "type": "youtube",
+      "branches": [
+        "zakelijke-evenementen"
+      ],
+      "featuredOnHomepage": false
+    },
+    {
+      "id": "vxyrHKqrdY4",
+      "title": "Zakelijk event (titel aanpassen)",
+      "type": "youtube",
+      "branches": [
+        "zakelijke-evenementen"
+      ],
+      "featuredOnHomepage": false
+    },
+    {
       "id": "5esMJo_vDig",
       "title": "Aftermovie World Scout Jamboree",
       "type": "youtube",
@@ -58,7 +85,7 @@
       "title": "Jubileumfeest DakAccent",
       "type": "youtube",
       "branches": [
-        "bedrijfsfeesten-en-galas"
+        "zakelijke-evenementen"
       ],
       "featuredOnHomepage": false
     },
@@ -67,7 +94,6 @@
       "title": "DJ Promo op Amsterdam Dance Event",
       "type": "youtube",
       "branches": [
-        "bedrijfsfeesten-en-galas",
         "festivals"
       ],
       "featuredOnHomepage": false
@@ -77,7 +103,7 @@
       "title": "Gala Studentenvereniging U.S.V. TwintigTwintig 2025",
       "type": "youtube",
       "branches": [
-        "bedrijfsfeesten-en-galas"
+        "festivals"
       ],
       "featuredOnHomepage": false
     },
@@ -86,7 +112,7 @@
       "title": "Gala Studentenvereniging U.S.V. TwintigTwintig 2024",
       "type": "youtube",
       "branches": [
-        "bedrijfsfeesten-en-galas"
+        "festivals"
       ],
       "featuredOnHomepage": false
     },
@@ -117,6 +143,15 @@
       ],
       "featuredOnHomepage": true,
       "homepageOrder": 1
+    },
+    {
+      "id": "7UwOXZKvfZo",
+      "title": "Pretpark video (titel aanpassen)",
+      "type": "youtube",
+      "branches": [
+        "pretparken"
+      ],
+      "featuredOnHomepage": false
     },
     {
       "id": "2PJ1USshijg",
@@ -151,6 +186,25 @@
       "type": "youtube",
       "branches": [
         "pretparken"
+      ],
+      "featuredOnHomepage": false
+    },
+    {
+      "id": "chbEGoFNL9w",
+      "title": "FPV-dronevideo (titel aanpassen)",
+      "type": "youtube",
+      "branches": [
+        "fpv-drone"
+      ],
+      "featuredOnHomepage": false
+    },
+    {
+      "id": "",
+      "title": "Vuurwerkshow Avonturenpark Hellendoorn",
+      "type": "youtube",
+      "comingSoon": true,
+      "branches": [
+        "fpv-drone"
       ],
       "featuredOnHomepage": false
     }
@@ -222,15 +276,8 @@
       ]
     },
     {
-      "id": "feesten",
-      "albumContext": "Bedrijfsfeest of gala",
-      "branches": [
-        "bedrijfsfeesten-en-galas"
-      ]
-    },
-    {
       "id": "festivals",
-      "albumContext": "Festival",
+      "albumContext": "Festival of gala",
       "branches": [
         "festivals"
       ]

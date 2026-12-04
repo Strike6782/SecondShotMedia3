@@ -77,6 +77,22 @@ function VideoEmbed({ video }: { video: BranchVideo }) {
   );
 }
 
+// Placeholder for a video that is announced but not online yet.
+function VideoComingSoon({ video }: { video: BranchVideo }) {
+  return (
+    <div
+      role="img"
+      aria-label={`${video.title}: video volgt binnenkort`}
+      className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-ink-foreground"
+    >
+      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-current opacity-60">
+        <Play className="ml-1 h-7 w-7" />
+      </span>
+      <span className="text-sm font-semibold uppercase tracking-wide opacity-80">Video volgt binnenkort</span>
+    </div>
+  );
+}
+
 export function VideoGrid({ videos, className }: VideoGridProps) {
   if (!videos || videos.length === 0) {
     return null;
@@ -87,9 +103,9 @@ export function VideoGrid({ videos, className }: VideoGridProps) {
       {videos.map((video, index) => {
         const note = getVideoNote(video);
         return (
-          <figure key={video.id + index} className="space-y-3">
+          <figure key={(video.id || video.title) + index} className="space-y-3">
             <div className="relative aspect-video w-full overflow-hidden bg-ink">
-              <VideoEmbed video={video} />
+              {video.comingSoon ? <VideoComingSoon video={video} /> : <VideoEmbed video={video} />}
             </div>
             <figcaption>
               <span className="font-semibold">{video.title}</span>

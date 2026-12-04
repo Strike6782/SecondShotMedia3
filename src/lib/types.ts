@@ -26,6 +26,8 @@ export type BranchVideo = {
   /** @deprecated Use `note` instead. Kept for backwards compatibility. */
   subtitle?: string;
   type?: "youtube" | "vimeo";
+  /** Reserved spot for a video that is not online yet: shows a placeholder instead of a player. */
+  comingSoon?: boolean;
 };
 
 export type BranchTestimonial = {

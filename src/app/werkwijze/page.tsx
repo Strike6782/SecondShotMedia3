@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Hero } from "@/components/layout/Hero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { EventDay } from "@/components/sections/EventDay";
@@ -84,6 +85,9 @@ export default function WerkwijzePage() {
             <div className="space-y-4 md:col-span-6 md:col-start-7">
               <h3 className="display text-4xl sm:text-5xl">{drone.title}</h3>
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{drone.text}</p>
+              <Link href="/fpv-drone/" className="inline-block font-semibold underline underline-offset-4">
+                Meer over FPV-drone
+              </Link>
             </div>
           </div>
 

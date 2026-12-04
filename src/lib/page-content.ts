@@ -121,7 +121,7 @@ export const homeContent = {
     {
       question: "Voor welke events werken jullie?",
       answer:
-        "Zakelijke events zoals beurzen en congressen, bedrijfsfeesten en gala's, festivals en publieksevenementen, en pretparken en dagattracties. Steeds met foto, video of allebei.",
+        "Zakelijke events zoals beurzen, congressen en bedrijfsfeesten, festivals, gala's en publieksevenementen, en pretparken en dagattracties. Steeds met foto, video of allebei, en desgewenst met FPV-drone.",
     },
     {
       question: "Hoe snel ontvang ik de foto's?",

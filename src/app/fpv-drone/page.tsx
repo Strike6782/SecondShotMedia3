@@ -2,7 +2,7 @@ import { BranchPage } from "@/components/pages/BranchPage";
 import { getBranchBySlug } from "@/lib/branches";
 import { buildPageMetadata } from "@/lib/metadata-helpers";
 
-const branch = getBranchBySlug("bedrijfsfeesten-en-galas")!;
+const branch = getBranchBySlug("fpv-drone")!;
 
 export const metadata = buildPageMetadata({
   title: branch.seoTitle,
@@ -11,6 +11,6 @@ export const metadata = buildPageMetadata({
   image: `/og/${branch.slug}.jpg`,
 });
 
-export default function BedrijfsfeestenEnGalasPage() {
+export default function FpvDronePage() {
   return <BranchPage branch={branch} />;
 }

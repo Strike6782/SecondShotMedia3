@@ -22,6 +22,9 @@
         "zakelijke-evenementen",
         "fpv-drone"
       ],
+      "branchOrder": {
+        "fpv-drone": 99
+      },
       "featuredOnHomepage": true,
       "homepageOrder": 2
     },

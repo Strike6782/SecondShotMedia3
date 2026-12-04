@@ -14,6 +14,8 @@ export type PortfolioYoutubeVideo = {
   /** Reserved spot for a video that is not online yet. Fill in the id and remove this flag once it is. */
   comingSoon?: boolean;
   branches: string[];
+  /** Optional position per page, e.g. { "fpv-drone": 99 } to show it last there. Others keep file order. */
+  branchOrder?: Record<string, number>;
   featuredOnHomepage?: boolean;
   /** Position on the homepage (1 = first). */
   homepageOrder?: number;
@@ -99,7 +101,9 @@ function toBranchVideo(video: PortfolioYoutubeVideo): BranchVideo {
 export function getYoutubeVideosForBranch(branchSlug: string): BranchVideo[] {
   return getPortfolio()
     .youtubeVideos.filter((video) => video.branches.includes(branchSlug))
-    .map(toBranchVideo);
+    .map((video, index) => ({ video, position: video.branchOrder?.[branchSlug] ?? index }))
+    .sort((a, b) => a.position - b.position)
+    .map(({ video }) => toBranchVideo(video));
 }
 
 /** Returns curated YouTube/Vimeo videos for the homepage. */

@@ -19,7 +19,8 @@
       "title": "Corderius Binnenstebuiten",
       "type": "youtube",
       "branches": [
-        "zakelijke-evenementen"
+        "zakelijke-evenementen",
+        "fpv-drone"
       ],
       "featuredOnHomepage": true,
       "homepageOrder": 2

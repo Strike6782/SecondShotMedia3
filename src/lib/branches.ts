@@ -111,7 +111,7 @@ export const branches: BranchConfig[] = [
     introTitle: "Eén vlucht laat zien wat tien losse shots niet vertellen.",
     introParagraphs: [
       "Een FPV-drone vliegt waar een gewone drone niet komt: laag over het publiek, door deuren en hallen en vlak langs een attractie. Zo neemt u de kijker in één doorlopende shot mee door uw locatie of event. Ideaal als opener van een aftermovie, als blikvanger op social media of als losse video voor uw website.",
-      "Vooraf bespreken wij wat u wilt laten zien en wat volgens de regels en op uw locatie mogelijk is. Wij vliegen bij events, festivals, pretparken en bedrijfslocaties, als losse opdracht of als aanvulling op foto en video.",
+      "Ivan heeft de Europese vliegbewijzen A1, A2 en A3 en is op de hoogte van de regelgeving rondom dronevliegen. Vooraf bespreken wij wat u wilt laten zien en wat volgens de regels en op uw locatie mogelijk is. Wij vliegen bij events, festivals, pretparken en bedrijfslocaties, als losse opdracht of als aanvulling op foto en video.",
     ],
     deliverables: [
       "One-shot vluchten door gebouwen, hallen en locaties",
@@ -119,7 +119,7 @@ export const branches: BranchConfig[] = [
       "On-ride shots door en langs attracties",
       "Dronebeelden van vuurwerk- en lichtshows",
       "Losse FPV-video of verwerkt in uw aftermovie",
-      "Vooraf afgestemd op regels, veiligheid en locatie",
+      "Gecertificeerd piloot met vliegbewijs A1, A2 en A3",
     ],
     process: {
       title: "Zo werkt een FPV-opname",
@@ -132,7 +132,7 @@ export const branches: BranchConfig[] = [
         {
           when: "Vooraf",
           title: "Regels en veiligheid",
-          text: "Wij controleren wat op uw locatie is toegestaan en maken afspraken over veiligheid en publiek.",
+          text: "Met vliegbewijs A1, A2 en A3 controleren wij wat op uw locatie is toegestaan en maken wij afspraken over veiligheid en publiek.",
         },
         {
           when: "Op de dag",
@@ -155,7 +155,7 @@ export const branches: BranchConfig[] = [
       {
         question: "Mogen jullie overal vliegen?",
         answer:
-          "Niet overal. Wij bespreken vooraf wat volgens de regels en op uw locatie mogelijk is, en stemmen af met de locatie en eventuele beveiliging.",
+          "Niet overal. Ivan heeft de vliegbewijzen A1, A2 en A3 en kent de regelgeving rondom dronevliegen. Wij bespreken vooraf wat volgens de regels en op uw locatie mogelijk is, en stemmen af met de locatie en eventuele beveiliging.",
       },
       {
         question: "Kunnen jullie ook binnen vliegen?",

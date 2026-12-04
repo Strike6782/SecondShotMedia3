@@ -87,7 +87,7 @@ export const addOns: AddOn[] = [
   {
     id: "fpv-drone",
     title: "FPV-drone",
-    text: "Vloeiende vluchten door een beurshal, over een festivalterrein, door een attractie of in één shot door uw locatie. Wij bespreken vooraf wat volgens de regels en op uw locatie mogelijk is.",
+    text: "Vloeiende vluchten door een beurshal, over een festivalterrein, door een attractie of in één shot door uw locatie. Ivan heeft de vliegbewijzen A1, A2 en A3 en bespreekt vooraf wat volgens de regels en op uw locatie mogelijk is.",
   },
   {
     id: "extra-team",

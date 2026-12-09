@@ -49,20 +49,8 @@ export default async function Home() {
         secondary={{ label: "Bekijk ons werk", href: "#events" }}
       />
 
-      {/* The event day: the promise, shown as a timeline */}
-      <section className="container max-w-screen-2xl py-20 md:py-28" aria-labelledby="dag-heading">
-        <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
-          <h2 id="dag-heading" className="display text-5xl sm:text-6xl md:col-span-6">
-            Uw eventdag, en wanneer u wat ontvangt
-          </h2>
-          <p className="text-lg leading-relaxed text-muted-foreground md:col-span-5 md:col-start-8">
-            Na afloop wilt u zo snel mogelijk laten zien hoe uw event was: aan deelnemers, partners en iedereen die
-            er niet bij was. Daarom ontvangt u de sterkste beelden nog dezelfde dag, en het volledige album binnen 24
-            uur.
-          </p>
-        </div>
-        <EventDay steps={eventDay} />
-      </section>
+      {/* Ivan as the face of the company, with the team behind him */}
+      <TeamSection />
 
       {/* Event types */}
       <section id="events" className="scroll-mt-16 bg-muted py-20 md:py-28" aria-labelledby="events-heading">
@@ -92,7 +80,22 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="container max-w-screen-2xl pt-20 md:pt-28" aria-labelledby="portfolio-heading">
+      {/* The event day: the promise, shown as a timeline */}
+      <section className="container max-w-screen-2xl py-20 md:py-28" aria-labelledby="dag-heading">
+        <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 id="dag-heading" className="display text-5xl sm:text-6xl md:col-span-6">
+            Uw eventdag, en wanneer u wat ontvangt
+          </h2>
+          <p className="text-lg leading-relaxed text-muted-foreground md:col-span-5 md:col-start-8">
+            Na afloop wilt u zo snel mogelijk laten zien hoe uw event was: aan deelnemers, partners en iedereen die
+            er niet bij was. Daarom ontvangt u de sterkste beelden nog dezelfde dag, en het volledige album binnen 24
+            uur.
+          </p>
+        </div>
+        <EventDay steps={eventDay} />
+      </section>
+
+      <section className="container max-w-screen-2xl pb-20 md:pb-28" aria-labelledby="portfolio-heading">
         <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
           <h2 id="portfolio-heading" className="display text-5xl sm:text-6xl md:col-span-6">
             Uit ons portfolio
@@ -103,8 +106,6 @@ export default async function Home() {
         </div>
         <HomePortfolio groups={portfolioGroups} />
       </section>
-
-      <TeamSection />
 
       {featuredVideos.length > 0 && (
         <section className="bg-muted py-20 md:py-28" aria-labelledby="video-heading">

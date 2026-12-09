@@ -5,10 +5,18 @@ import Link from "next/link";
 import { TEAM_PHOTO } from "@/lib/site";
 
 const stats = [
-  { value: "6+", label: "jaar actief" },
+  { value: "7+", label: "jaar actief" },
   { value: "220+", label: "events" },
-  { value: "9.300+", label: "opgeleverde foto's" },
-  { value: "180+", label: "opgeleverde video's" },
+  { value: "1.640+", label: "opgeleverde foto's" },
+  { value: "415+", label: "opgeleverde video's" },
+];
+
+// Reach of the short-form social media videos made in 2026.
+const socialStats = [
+  { value: "13,5 mln", label: "weergaven" },
+  { value: "1,13 mln", label: "weergaven per maand gemiddeld" },
+  { value: "19", label: "video's met meer dan 100.000 views" },
+  { value: "911K", label: "views op best presterende video" },
 ];
 
 const hasTeamPhoto = fs.existsSync(path.join(process.cwd(), "public", TEAM_PHOTO));
@@ -26,14 +34,40 @@ export function TeamSection({ showMoreLink = true }: TeamSectionProps) {
   return (
     <section className="container max-w-screen-2xl py-20 md:py-28">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-muted lg:col-span-5">
-          <Image
-            src="/images/ivan-portret.jpg"
-            alt="Ivan Balkenende met camera op een event van Second Shot Media"
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover object-[45%_center]"
-          />
+        <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+            <Image
+              src="/images/ivan-portret.jpg"
+              alt="Ivan Balkenende met camera op een event van Second Shot Media"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-[45%_center]"
+            />
+          </div>
+          {hasTeamPhoto && (
+            <figure>
+              <div className="relative aspect-[3/2] overflow-hidden bg-muted">
+                <Image
+                  src={TEAM_PHOTO}
+                  alt="Het team van Second Shot Media met camera's op de vakbeurs WoTS in de Jaarbeurs Utrecht"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm text-muted-foreground">
+                Ivan met een deel van het team op de vakbeurs WoTS in de Jaarbeurs in Utrecht.
+              </figcaption>
+            </figure>
+          )}
+          {showTeamPlaceholder && (
+            <div className="flex aspect-[3/2] items-center justify-center border-2 border-dashed border-border bg-muted p-6 text-center">
+              <p className="max-w-xs text-sm text-muted-foreground">
+                Plek voor de teamfoto. Zet een liggende groepsfoto in <code>public{TEAM_PHOTO}</code> en hij verschijnt
+                hier. Deze melding is alleen zichtbaar in previews.
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col justify-center gap-8 lg:col-span-7">
@@ -64,6 +98,20 @@ export function TeamSection({ showMoreLink = true }: TeamSectionProps) {
               </div>
             ))}
           </dl>
+          <div className="border-t border-border pt-8">
+            <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Bereik social media video&apos;s (2026)
+            </p>
+            <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+              {socialStats.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd className="heading text-4xl">{stat.value}</dd>
+                  <dd className="mt-1 text-sm text-muted-foreground">{stat.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           {showMoreLink && (
             <Link
               href="/over-en-contact/"
@@ -75,33 +123,6 @@ export function TeamSection({ showMoreLink = true }: TeamSectionProps) {
         </div>
       </div>
 
-      {hasTeamPhoto && (
-        <figure className="mt-20 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <figcaption className="space-y-3 lg:order-1 lg:col-span-4">
-            <p className="display text-4xl sm:text-5xl">Het team</p>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Ivan met een deel van het team op de vakbeurs WoTS in de Jaarbeurs in Utrecht.
-            </p>
-          </figcaption>
-          <div className="relative aspect-[4/3] overflow-hidden bg-muted lg:order-2 lg:col-span-8">
-            <Image
-              src={TEAM_PHOTO}
-              alt="Het team van Second Shot Media met camera's op de vakbeurs WoTS in de Jaarbeurs Utrecht"
-              fill
-              sizes="(min-width: 1024px) 65vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </figure>
-      )}
-      {showTeamPlaceholder && (
-        <div className="mt-16 flex aspect-[16/9] items-center justify-center border-2 border-dashed border-border bg-muted p-6 text-center md:aspect-[21/9]">
-          <p className="max-w-md text-muted-foreground">
-            Plek voor de teamfoto. Zet een liggende groepsfoto in <code>public{TEAM_PHOTO}</code> en hij verschijnt
-            hier. Deze melding is alleen zichtbaar in previews.
-          </p>
-        </div>
-      )}
     </section>
   );
 }

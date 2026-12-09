@@ -12,7 +12,6 @@ const stats = [
 
 // Reach of the short-form social media videos made in 2026.
 const socialStats = [
-  { value: "13,5 mln", label: "weergaven" },
   { value: "1,13 mln", label: "weergaven per maand gemiddeld" },
   { value: "19", label: "video's met meer dan 100.000 views" },
   { value: "911K", label: "views op best presterende video" },
@@ -100,7 +99,7 @@ export function TeamSection() {
               <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
                 Bereik social media video&apos;s (2026)
               </p>
-              <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+              <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3">
                 {socialStats.map((stat) => (
                   <div key={stat.label}>
                     <dt className="sr-only">{stat.label}</dt>

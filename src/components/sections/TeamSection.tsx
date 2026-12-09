@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import Image from "next/image";
-import Link from "next/link";
 import { TEAM_PHOTO } from "@/lib/site";
 
 const stats = [
@@ -24,16 +23,11 @@ const hasTeamPhoto = fs.existsSync(path.join(process.cwd(), "public", TEAM_PHOTO
 const showTeamPlaceholder =
   !hasTeamPhoto && (process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview");
 
-type TeamSectionProps = {
-  /** Link to the about page; hide it on the about page itself. */
-  showMoreLink?: boolean;
-};
-
 // Ivan as the face of the company, with the team behind him.
 // Desktop: two equal photos on the left, stretched to the height of the text column.
 // Mobile: text, Ivan's photo, stats, group photo. The column wrappers use `contents`
 // below lg so their children can be reordered individually.
-export function TeamSection({ showMoreLink = true }: TeamSectionProps) {
+export function TeamSection() {
   return (
     <section className="container max-w-screen-2xl py-20 md:py-28">
       <div className="flex flex-col gap-10 lg:grid lg:grid-cols-12 lg:gap-16">
@@ -89,7 +83,6 @@ export function TeamSection({ showMoreLink = true }: TeamSectionProps) {
               <p className="heading text-2xl sm:text-3xl">
                 &ldquo;Elk bijzonder moment verdient een tweede kans om te schitteren.&rdquo;
               </p>
-              <footer className="mt-3 text-muted-foreground">Ivan Balkenende, oprichter</footer>
             </blockquote>
           </div>
 
@@ -117,14 +110,6 @@ export function TeamSection({ showMoreLink = true }: TeamSectionProps) {
                 ))}
               </dl>
             </div>
-            {showMoreLink && (
-              <Link
-                href="/over-en-contact/"
-                className="self-start font-semibold underline decoration-primary decoration-2 underline-offset-8 hover:decoration-4"
-              >
-                Meer over Ivan en het team
-              </Link>
-            )}
           </div>
         </div>
       </div>

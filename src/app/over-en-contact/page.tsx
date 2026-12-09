@@ -28,7 +28,7 @@ export default function OverEnContactPage() {
 
       <Hero title="Ivan Balkenende en team" subtitle={overContactContent.definition} showCta={false} />
 
-      <TeamSection showMoreLink={false} />
+      <TeamSection />
 
       <section className="bg-muted py-20 md:py-28">
         <div className="container max-w-screen-2xl grid gap-10 md:grid-cols-12">

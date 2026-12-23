@@ -9,12 +9,10 @@ import { CONTACT_EMAIL, OFFERTE_MAILTO } from "@/lib/site";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-
 const labelClass = "block text-[15px] font-semibold";
 const fieldClass = "rounded-[3px] border-foreground/40 text-base";
 
-// Request form. Web3Forms mails each submission to Ivan (free plan: browser-side calls only).
+// Request form. /api/contact mails each submission to Ivan.
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const successRef = useRef<HTMLDivElement>(null);
@@ -33,27 +31,19 @@ export function ContactForm() {
     setStatus("submitting");
 
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-      if (!accessKey) throw new Error("NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ontbreekt");
-
-      const data = new FormData();
-      data.append("access_key", accessKey);
-      data.append("from_name", "Second Shot Media website");
-      data.append("subject", text("subject"));
-      data.append("email", text("email"));
-      // "Beantwoorden" in the mail client goes to the visitor.
-      data.append("replyto", text("email"));
-      data.append("message", text("message"));
-      if (text("source")) data.append("Hoe gevonden", text("source"));
-      if (input.get("botcheck")) data.append("botcheck", "true");
-
-      const response = await fetch(WEB3FORMS_URL, {
+      const response = await fetch("/api/contact/", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: text("email"),
+          subject: text("subject"),
+          message: text("message"),
+          source: text("source"),
+          botcheck: input.has("botcheck"),
+        }),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message ?? `HTTP ${response.status}`);
+      if (!response.ok || !result.success) throw new Error(`HTTP ${response.status}`);
 
       setStatus("success");
     } catch (error) {

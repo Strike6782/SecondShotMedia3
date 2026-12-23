@@ -73,7 +73,7 @@ export function ContactForm() {
         <CircleCheck className="mt-0.5 h-8 w-8 shrink-0 text-green-700 dark:text-green-500" aria-hidden="true" />
         <div className="space-y-2">
           <p className="heading text-2xl">Bericht verstuurd</p>
-          <p className="text-lg leading-relaxed">Ivan zal zo snel mogelijk contact met je opnemen hierover.</p>
+          <p className="text-lg leading-relaxed">Ivan zal zo snel mogelijk contact met u opnemen hierover.</p>
         </div>
       </div>
     );

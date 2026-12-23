@@ -3,6 +3,8 @@ export const SITE_URL = "https://secondshotmedia.nl";
 export const SITE_NAME = "Second Shot Media";
 export const CONTACT_EMAIL = "ivan@secondshotmedia.nl";
 
+// Every "Voorstel aanvragen" button leads to the request form.
+export const CONTACT_FORM_HREF = "/over-en-contact/#contact";
 export const OFFERTE_MAILTO = `mailto:${CONTACT_EMAIL}`;
 export const CONTACT_INSTAGRAM = "https://instagram.com/secondshotmedia";
 export const CONTACT_LINKEDIN = "https://www.linkedin.com/in/ivan-balkenende/";

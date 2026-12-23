@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { Button } from "../ui/button";
 import { branches } from "@/lib/branches";
-import { OFFERTE_MAILTO } from "@/lib/site";
+import { CONTACT_FORM_HREF } from "@/lib/site";
 
 const staticNavItems = [
   { name: "Werkwijze", href: "/werkwijze/" },
@@ -21,6 +21,12 @@ export function Navbar() {
 
   const navItems = [...branches.map((b) => ({ name: b.navLabel, href: b.href })), ...staticNavItems];
   const isActive = (href: string) => pathname === href || pathname === href.slice(0, -1);
+
+  // A repeated click on the contact page keeps the same URL, so Next.js would not scroll again.
+  const handleRequestClick = () => {
+    setIsOpen(false);
+    requestAnimationFrame(() => document.getElementById("contact")?.scrollIntoView());
+  };
 
   return (
     <nav className="sticky top-0 z-[9999] w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -55,7 +61,9 @@ export function Navbar() {
             </Link>
           ))}
           <Button size="sm" asChild>
-            <a href={OFFERTE_MAILTO}>Voorstel aanvragen</a>
+            <Link href={CONTACT_FORM_HREF} onClick={handleRequestClick}>
+              Voorstel aanvragen
+            </Link>
           </Button>
         </div>
 
@@ -88,9 +96,9 @@ export function Navbar() {
               </Link>
             ))}
             <Button className="mt-4 mb-2" size="lg" asChild>
-              <a href={OFFERTE_MAILTO} onClick={() => setIsOpen(false)}>
+              <Link href={CONTACT_FORM_HREF} onClick={handleRequestClick}>
                 Voorstel aanvragen
-              </a>
+              </Link>
             </Button>
           </div>
         </div>

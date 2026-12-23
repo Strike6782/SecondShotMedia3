@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { OFFERTE_MAILTO } from "@/lib/site";
+import { CONTACT_FORM_HREF } from "@/lib/site";
 
 type CtaBandProps = {
   title?: string;
@@ -21,7 +21,7 @@ export function CtaBand({ title = "Vertel ons over uw event.", showWorkflowLink 
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button size="lg" asChild>
-                <a href={OFFERTE_MAILTO}>Voorstel aanvragen</a>
+                <Link href={CONTACT_FORM_HREF}>Voorstel aanvragen</Link>
               </Button>
               {showWorkflowLink && (
                 <Button size="lg" variant="outlineOnDark" asChild>

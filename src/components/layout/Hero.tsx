@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { OFFERTE_MAILTO } from "@/lib/site";
+import { CONTACT_FORM_HREF } from "@/lib/site";
 
 interface HeroProps {
   title: string;
@@ -66,7 +66,7 @@ export function Hero({
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               {showCta && (
                 <Button size="lg" asChild>
-                  <a href={OFFERTE_MAILTO}>Voorstel aanvragen</a>
+                  <Link href={CONTACT_FORM_HREF}>Voorstel aanvragen</Link>
                 </Button>
               )}
               {secondary && (

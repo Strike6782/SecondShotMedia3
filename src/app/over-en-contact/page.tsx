@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { Hero } from "@/components/layout/Hero";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
-import { Button } from "@/components/ui/button";
 import { buildPageMetadata } from "@/lib/metadata-helpers";
 import { overContactContent } from "@/lib/page-content";
 import { CONTACT_EMAIL, CONTACT_INSTAGRAM, CONTACT_LINKEDIN, KVK, OFFERTE_MAILTO } from "@/lib/site";
@@ -50,17 +50,16 @@ export default function OverEnContactPage() {
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
               Stuur datum, locatie, tijden en waar u de beelden voor wilt gebruiken. Ivan neemt persoonlijk contact met u op.
             </p>
-            <a
-              href={OFFERTE_MAILTO}
-              className="heading inline-block break-all text-3xl underline decoration-primary decoration-2 underline-offset-8 hover:decoration-4 sm:text-4xl"
-            >
-              {CONTACT_EMAIL}
-            </a>
-            <div>
-              <Button size="lg" asChild>
-                <a href={OFFERTE_MAILTO}>Voorstel aanvragen</a>
-              </Button>
-            </div>
+            <ContactForm />
+            <p className="text-muted-foreground">
+              Liever mailen?{" "}
+              <a
+                href={OFFERTE_MAILTO}
+                className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-4"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
           <dl className="space-y-5 border-t border-border pt-6 md:col-span-4 md:col-start-9 md:border-t-0 md:border-l md:pl-8 md:pt-0">
             <div>

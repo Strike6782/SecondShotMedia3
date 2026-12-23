@@ -157,7 +157,7 @@ export const overContactContent = {
     {
       question: "Hoe vraag ik een voorstel aan?",
       answer:
-        "Mail naar ivan@secondshotmedia.nl met datum, locatie, tijden en wat u met de beelden wilt. Ivan neemt dan persoonlijk contact met u op.",
+        "Vul het formulier op deze pagina in of mail naar ivan@secondshotmedia.nl. Vermeld datum, locatie, tijden en wat u met de beelden wilt. Ivan neemt dan persoonlijk contact met u op.",
     },
     {
       question: "Wie zijn de fotografen en videografen?",

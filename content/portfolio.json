@@ -6,6 +6,16 @@
   },
   "youtubeVideos": [
     {
+      "id": "TJSVyBQ2myU",
+      "title": "Aftermovie Halloween Vlaardingen 2026",
+      "type": "youtube",
+      "branches": [
+        "pretparken",
+        "festivals"
+      ],
+      "featuredOnHomepage": false
+    },
+    {
       "id": "9MI7c_85K7A",
       "title": "Recap Nico Campus",
       "type": "youtube",

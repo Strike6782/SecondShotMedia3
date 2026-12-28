@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: content?.seoTitle ?? `Eventfotograaf en videograaf in ${cityName}`,
     description:
       content?.seoDescription ??
-      `Eventfotograaf en videograaf in ${cityName} voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Album binnen 24 uur.`,
+      `Eventfotograaf en videograaf in ${cityName} voor beurzen, congressen, bedrijfsfeesten en festivals. Eerste foto's dezelfde dag, album binnen 24 uur.`,
     path: getCityPath(citySlug ?? slug),
   });
 }

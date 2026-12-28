@@ -1,4 +1,4 @@
-import type { FaqItem, RelatedLink } from "@/lib/types";
+import type { ContentSection, FaqItem, RelatedLink } from "@/lib/types";
 
 // City-specific content for SEO landing pages (local proof and unique copy).
 // Only list work that was really made in that city: a page with own photos and video is worth far more
@@ -13,6 +13,8 @@ export type CityContent = {
   seoDescription?: string;
   /** Work made in this city. Photos as "folder/file.jpg", videos by id from content/portfolio.json. */
   work?: { intro: string; photos?: string[]; videoIds?: string[] };
+  /** Extra text about working in this city. */
+  sections?: ContentSection[];
   /** Questions about this city, shown before the general ones. */
   faqs?: FaqItem[];
   related?: RelatedLink[];
@@ -38,7 +40,34 @@ export const cityContentMap: Record<string, CityContent> = {
       ],
       videoIds: ["4VctvA3SmZA", "aNZTnpKJAdg"],
     },
+    sections: [
+      {
+        title: "Eventfotograaf in Utrecht",
+        paragraphs: [
+          "Utrecht is onze thuisbasis. Vanuit de stad zijn wij snel op locatie, ook als de opbouw vroeg begint. Wij fotograferen beurzen, congressen, seminars, netwerkborrels, jubilea en personeelsfeesten, rustig en zonder flits waar dat kan.",
+          "U ontvangt dezelfde dag een eerste selectie en binnen 24 uur het volledige album. Bij meerdere zalen of hallen tegelijk zetten wij per locatie een fotograaf in, met één aanspreekpunt voor u.",
+        ],
+      },
+      {
+        title: "Videograaf in Utrecht",
+        paragraphs: [
+          "Voor video maken wij aftermovies, recaps, sprekershighlights, interviews en verticale reels. Wilt u uw locatie of event in één vloeiend shot laten zien, dan vliegen wij met een FPV-drone, als de regels en de plek dat toelaten.",
+          "Foto en video boekt u los of samen. Bij een combinatie werken fotograaf en videograaf volgens hetzelfde draaiboek, zodat zij elkaar niet in de weg staan.",
+        ],
+      },
+      {
+        title: "Ook in de regio",
+        paragraphs: [
+          "Wij werken in de hele provincie Utrecht, van Amersfoort en Zeist tot Nieuwegein, Houten en Woerden. In Amersfoort legden wij onder andere Koningsdag, Bevrijdingsdag en Dias Latinos op het Hof vast. Ook speelhallen, experience centers, musea en andere dagjes uit in de regio kunnen bij ons terecht.",
+        ],
+      },
+    ],
     faqs: [
+      {
+        question: "Zijn jullie fotograaf en videograaf?",
+        answer:
+          "Ja. Second Shot Media doet beide. Voor events waar foto en video tegelijk nodig zijn, komen wij met een aparte fotograaf en videograaf.",
+      },
       {
         question: "Fotograferen jullie in de Jaarbeurs Utrecht?",
         answer:
@@ -46,6 +75,8 @@ export const cityContentMap: Record<string, CityContent> = {
       },
     ],
     related: [
+      { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
+      { label: "Speelhallen, experience centers en indoor leisure", href: "/indoor-leisure-fotograaf-videograaf/" },
       { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
       { label: "Zakelijke events en bedrijfsfeesten", href: "/zakelijke-evenementen/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },

@@ -6,7 +6,7 @@ import { FaqSection } from "@/components/seo/FaqSection";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { buildPageMetadata } from "@/lib/metadata-helpers";
 import { overContactContent } from "@/lib/page-content";
-import { CONTACT_EMAIL, CONTACT_INSTAGRAM, CONTACT_LINKEDIN, KVK, OFFERTE_MAILTO } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_GOOGLE, CONTACT_INSTAGRAM, CONTACT_LINKEDIN, KVK, OFFERTE_MAILTO } from "@/lib/site";
 
 export const metadata = buildPageMetadata({
   title: "Over ons en contact",
@@ -80,6 +80,10 @@ export default function OverEnContactPage() {
               <dd className="text-lg">
                 <a href={CONTACT_LINKEDIN} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                   LinkedIn
+                </a>
+                {", "}
+                <a href={CONTACT_GOOGLE} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                  Google
                 </a>
                 {" en "}
                 <a href={CONTACT_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">

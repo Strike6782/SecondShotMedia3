@@ -11,6 +11,7 @@ import {
   BUSINESS_POSTAL_CODE,
   BUSINESS_STREET,
   CONTACT_EMAIL,
+  CONTACT_GOOGLE,
   CONTACT_INSTAGRAM,
   CONTACT_LINKEDIN,
   FOUNDING_YEAR,
@@ -37,6 +38,9 @@ const KNOWS_ABOUT = [
   "FPV-drone",
   "Social media content",
   "Pretparken",
+  "Indoor speelhallen",
+  "Experience centers",
+  "Leisurefotografie",
 ];
 
 function serviceNode(branch: BranchConfig) {
@@ -83,9 +87,21 @@ export function buildGlobalSchemaGraph() {
           addressRegion: "Utrecht",
           addressCountry: BUSINESS_COUNTRY,
         },
-        areaServed: [{ "@type": "Country", name: "Nederland" }, ...cityAreas],
+        hasMap: CONTACT_GOOGLE,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: CONTACT_EMAIL,
+          url: `${SITE_URL}/over-en-contact/`,
+          availableLanguage: ["nl", "en"],
+        },
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Provincie Utrecht" },
+          { "@type": "Country", name: "Nederland" },
+          ...cityAreas,
+        ],
         knowsAbout: KNOWS_ABOUT,
-        sameAs: [CONTACT_INSTAGRAM, CONTACT_LINKEDIN],
+        sameAs: [CONTACT_INSTAGRAM, CONTACT_LINKEDIN, CONTACT_GOOGLE],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           "@id": SERVICES_ID,
@@ -110,7 +126,11 @@ export function buildGlobalSchemaGraph() {
         "@type": "Person",
         "@id": PERSON_ID,
         name: "Ivan Balkenende",
-        jobTitle: "Oprichter",
+        jobTitle: "Oprichter, fotograaf en videograaf",
+        hasCredential: ["A1/A3", "A2"].map((category) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: `EU-dronevliegbewijs ${category}`,
+        })),
         description:
           "Oprichter van Second Shot Media. Fotograaf en videograaf met ervaring op meer dan 220 events, van stadsfeesten tot internationale events met 50.000 bezoekers.",
         image: `${SITE_URL}/images/ivan-portret.jpg`,

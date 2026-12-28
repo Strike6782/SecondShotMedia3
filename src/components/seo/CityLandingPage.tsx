@@ -5,6 +5,7 @@ import { VideoGrid } from "@/components/gallery/VideoGrid";
 import { Hero } from "@/components/layout/Hero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { EventDay } from "@/components/sections/EventDay";
+import { ContentSections } from "@/components/seo/ContentSections";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { RelatedLinks } from "@/components/seo/RelatedLinks";
@@ -73,7 +74,9 @@ export async function CityLandingPage({ cityName, citySlug }: CityLandingPagePro
           </div>
         )}
 
-        <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {localContent?.sections && <ContentSections sections={localContent.sections} className="mt-20" />}
+
+        <div className="mt-20 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {branches.map((branch) => (
             <Link key={branch.slug} href={branch.href} prefetch={false} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden bg-ink">

@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { EventDay } from "@/components/sections/EventDay";
 import { ClientLogoGrid } from "@/components/seo/ClientLogoGrid";
 import { FaqSection } from "@/components/seo/FaqSection";
+import { ContentSections } from "@/components/seo/ContentSections";
 import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { TestimonialsSection } from "@/components/seo/TestimonialsSection";
@@ -82,6 +83,8 @@ export async function BranchPage({ branch }: BranchPageProps) {
             ))}
           </ul>
         </div>
+
+        {branch.sections && <ContentSections sections={branch.sections} className="mt-20" />}
 
         {branch.logos && branch.logos.length > 0 && (
           <div className="mt-20 space-y-6">

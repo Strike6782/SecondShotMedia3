@@ -121,7 +121,7 @@ export const homeContent = {
     {
       question: "Voor welke events werken jullie?",
       answer:
-        "Zakelijke events zoals beurzen, congressen en bedrijfsfeesten, festivals, gala's en publieksevenementen, en pretparken en dagattracties. Steeds met foto, video of allebei, en desgewenst met FPV-drone.",
+        "Zakelijke events zoals beurzen, congressen en bedrijfsfeesten, festivals, gala's en publieksevenementen, en leisure: pretparken, indoor speelhallen, experience centers en andere dagattracties. Steeds met foto, video of allebei, en desgewenst met FPV-drone.",
     },
     {
       question: "Hoe snel ontvang ik de foto's?",
@@ -189,7 +189,7 @@ export const werkenBijContent = {
 };
 
 export function getCityDefinition(cityName: string): string {
-  return `Fotografie en video voor zakelijke events, bedrijfsfeesten, festivals en pretparken in ${cityName}. Second Shot Media is gevestigd in Utrecht en werkt door heel Nederland.`;
+  return `Fotografie en video voor beurzen, congressen, bedrijfsfeesten en festivals in ${cityName}. Second Shot Media is gevestigd in Utrecht en werkt door heel Nederland.`;
 }
 
 export function getCityFaqs(cityName: string): FaqItem[] {

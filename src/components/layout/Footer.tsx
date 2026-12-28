@@ -11,8 +11,8 @@ export function Footer() {
           <div className="md:col-span-5 space-y-5">
             <p className="display text-4xl md:text-5xl">Second Shot Media</p>
             <p className="max-w-sm text-ink-muted leading-relaxed">
-              Foto en video voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Gevestigd in Utrecht, actief
-              door heel Nederland.
+              Fotograaf en videograaf voor zakelijke events, bedrijfsfeesten, festivals, pretparken en andere leisure.
+              Gevestigd in Utrecht, actief door heel Nederland.
             </p>
             <a
               href={OFFERTE_MAILTO}
@@ -23,7 +23,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-4">
-            <h2 className="font-semibold">Events</h2>
+            <h2 className="font-semibold">Diensten</h2>
             <ul className="space-y-2 text-ink-muted">
               {[...branches, ...servicePages].map((branch) => (
                 <li key={branch.slug}>
@@ -56,6 +56,16 @@ export function Footer() {
               <li>
                 <Link href="/evenementen-fotograaf-videograaf-utrecht/" className="hover:text-ink-foreground">
                   Eventfotograaf Utrecht
+                </Link>
+              </li>
+              <li>
+                <Link href="/werk/wots-2026-jaarbeurs-utrecht/" className="hover:text-ink-foreground">
+                  Case: WoTS 2026
+                </Link>
+              </li>
+              <li>
+                <Link href="/fotograaf-videograaf-inhuren/" className="hover:text-ink-foreground">
+                  Fotograaf inhuren: gids
                 </Link>
               </li>
               <li>

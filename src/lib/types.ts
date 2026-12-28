@@ -4,6 +4,13 @@ export type FaqItem = {
   answer: string;
 };
 
+/** Extra text block on a landing page, optionally with a list of short items. */
+export type ContentSection = {
+  title: string;
+  paragraphs?: string[];
+  items?: { title: string; text: string }[];
+};
+
 /** Internal link to a related page. */
 export type RelatedLink = {
   label: string;

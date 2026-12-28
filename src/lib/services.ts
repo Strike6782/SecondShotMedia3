@@ -27,7 +27,7 @@ export const servicePages: ServicePageConfig[] = [
     introTitle: "Laat zien hoe vol het was, en waar het over ging.",
     introParagraphs: [
       "Een beurs of congres verkoopt u een jaar vooruit. Exposanten willen zien dat er bezoekers waren, sprekers willen een goede foto en sponsors willen hun naam in beeld. Daarom fotograferen wij niet alleen overzichten, maar ook de gesprekken op de stand, de zaal tijdens een presentatie en de momenten tussen het programma door.",
-      "In 2026 legden wij vakbeurs WoTS vast in de Jaarbeurs in Utrecht, met onder andere World of Electronics, World of Industry en World of Laboratory. Naast de foto's maakten wij een aftermovie, een uitgebreide aftermovie en een welkomstvideo voor bezoekers. Het resultaat ziet u hieronder.",
+      "In 2026 legden wij vakbeurs WoTS vast in de Jaarbeurs in Utrecht, met de werelden Industry, Electronics en Laboratory. Naast de foto's maakten wij een aftermovie, een uitgebreide aftermovie en een welkomstvideo voor bezoekers. Het resultaat ziet u hieronder.",
       "Vooraf krijgt iedereen in het team hetzelfde draaiboek, met sprekers, sponsors en onderdelen die niet mogen ontbreken. Bij meerdere zalen of hallen zetten wij per locatie een fotograaf of videograaf in. U houdt één aanspreekpunt.",
     ],
     deliverables: [
@@ -78,6 +78,7 @@ export const servicePages: ServicePageConfig[] = [
       },
     ],
     related: [
+      { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Zakelijke events en bedrijfsfeesten", href: "/zakelijke-evenementen/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
       { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
@@ -178,6 +179,136 @@ export const servicePages: ServicePageConfig[] = [
       { label: "FPV-dronevideo", href: "/fpv-drone/" },
       { label: "Foto en video voor festivals", href: "/festivals/" },
       { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+    ],
+  },
+  {
+    slug: "indoor-leisure-fotograaf-videograaf",
+    href: "/indoor-leisure-fotograaf-videograaf/",
+    title: "Speelhallen, experience centers en indoor leisure",
+    navLabel: "Indoor leisure",
+    seoTitle: "Fotograaf en videograaf voor speelhallen en experience centers",
+    seoDescription:
+      "Fotograaf en videograaf voor indoor speelhallen, trampolineparken, experience centers, musea en andere leisure. Foto, reels en FPV-drone in één opnamedag.",
+    summary: "Foto, reels en FPV-drone voor speelhallen, trampolineparken, experience centers en musea.",
+    heroTitle: "Fotograaf en videograaf voor indoor leisure",
+    heroSubtitle:
+      "Voor indoor speelhallen, trampolineparken, experience centers, musea en andere dagjes uit. Beelden die laten voelen hoe het is om er te zijn.",
+    heroImage: "/gallery/pretparken/De-Vaste-Clique-IB-50.jpg",
+    heroImageAlt: "Bezoeker kruipt lachend door de draaiende ton van een funhouse",
+    introTitle: "Niemand boekt een lege ruimte. Laat het plezier zien.",
+    introParagraphs: [
+      "Ouders, vriendengroepen en bedrijven beslissen op basis van uw foto's en video's of zij bij u komen. Een foto van een lege hal vertelt hoe groot het is, maar niet hoe leuk het is. Daarom fotograferen en filmen wij de activiteit zelf: mensen die klimmen, springen, racen, puzzelen en lachen.",
+      "Binnen filmen is een vak apart. Het licht is vaak gekleurd, donker of gemengd, ruimtes zijn krap en alles beweegt. Wij kennen dat van attracties, spookhuizen, beurshallen en donkere zalen, en stemmen camera, licht en route daarop af.",
+      "Voor Theme Park Science werkten wij mee aan de video over de opening van Bommelwereld, een overdekt pretpark in Groenlo. Voor Avonturenpark Hellendoorn en Familiepark Drievliet maakten wij reels en andere content. Die ervaring nemen wij mee naar uw locatie.",
+    ],
+    deliverables: [
+      "Foto's van activiteiten, sfeer, horeca en feestjes",
+      "Hoofdvideo voor uw website en advertenties",
+      "Verticale reels voor TikTok, Instagram en YouTube Shorts",
+      "FPV-dronevlucht in één shot door uw locatie",
+      "Point-of-view beelden vanuit de deelnemer",
+      "Beelden voor kinderfeestjes, groepen en bedrijfsuitjes",
+    ],
+    sections: [
+      {
+        title: "Wat werkt per type locatie",
+        items: [
+          {
+            title: "Indoor speelhallen en speelparadijzen",
+            text: "Actie op ooghoogte van kinderen, overzicht voor ouders en aparte beelden van feestjes en horeca. Liefst met een vaste groep kinderen van wie de ouders vooraf toestemming gaven.",
+          },
+          {
+            title: "Trampolineparken, klimhallen en karting",
+            text: "Snelheid en hoogte. Korte shots, slow motion en point-of-view, met een FPV-vlucht die de hele hal in één keer laat zien.",
+          },
+          {
+            title: "Experience centers, VR en gaming",
+            text: "De reactie van de bezoeker is hier sterker dan het scherm. Wij combineren gezichten, handen en de beleving zelf, en houden rekening met flikkerende schermen en ledlicht.",
+          },
+          {
+            title: "Musea, bezoekerscentra en exposities",
+            text: "Rust, detail en ruimte. Wij werken zonder flits en stemmen vooraf af wat wel en niet in beeld mag.",
+          },
+          {
+            title: "Escaperooms, bowling en andere groepsuitjes",
+            text: "Laat de groep zien zonder de oplossing weg te geven. Goed bruikbaar voor het werven van bedrijfsuitjes en vriendengroepen.",
+          },
+          {
+            title: "Vakantieparken en binnenzwembaden",
+            text: "Van de faciliteiten tot het familiemoment, op rustige tijden zodat gasten geen last van ons hebben.",
+          },
+        ],
+      },
+      {
+        title: "Tijdens openingstijd of juist ervoor",
+        paragraphs: [
+          "Een volle hal geeft energie, een rustige hal geeft controle. Vaak plannen wij de FPV-vlucht en de geregisseerde scènes voordat u opengaat, en de sfeerbeelden daarna. Zo heeft u aan één opnamedag genoeg voor een hele periode.",
+          "Vooraf spreken wij af hoe u bezoekers informeert en wie herkenbaar in beeld mag. Voor kinderen werken wij met toestemming van de ouders. Wij denken met u mee over toestemmingsformulieren, borden bij de ingang en een groep vaste deelnemers.",
+        ],
+      },
+    ],
+    photos: [
+      "pretparken/De-Vaste-Clique-IB-1.jpg",
+      "pretparken/De-Vaste-Clique-IB-88.jpg",
+      "pretparken/Thorpe-Park---Second-Shot-Media-3.jpg",
+    ],
+    videoIds: ["2PJ1USshijg", "chbEGoFNL9w", "TpxAfFtekbw", "eTnETBeKO_A"],
+    process: {
+      title: "Zo verloopt een opnamedag",
+      steps: [
+        {
+          when: "Vooraf",
+          title: "Bezoek en shotlist",
+          text: "Wij bekijken uw locatie, het licht en de looproute, en maken samen een lijst met beelden die u nodig heeft.",
+        },
+        {
+          when: "Voor openingstijd",
+          title: "FPV en regie",
+          text: "Dronevlucht en geregisseerde scènes met deelnemers die vooraf toestemming gaven.",
+        },
+        {
+          when: "Tijdens openingstijd",
+          title: "Sfeer en activiteit",
+          text: "Foto en video van de echte drukte, zonder bezoekers in de weg te lopen.",
+        },
+        {
+          when: "Na de opnamedag",
+          title: "Montage en levering",
+          text: "Foto's bewerkt in één stijl, video liggend en verticaal, klaar voor website, advertenties en social media.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Kunnen jullie met een drone binnen vliegen?",
+        answer:
+          "Vaak wel. Met een FPV-drone vliegen wij in één vloeiend shot door hallen, gangen en langs attracties. Wij bekijken vooraf samen met u of het veilig kan en vliegen zonder publiek in de buurt.",
+      },
+      {
+        question: "Hoe gaan jullie om met kinderen in beeld?",
+        answer:
+          "Kinderen brengen wij alleen herkenbaar in beeld met toestemming van hun ouders. Het makkelijkst is een vaste groep deelnemers die u vooraf uitnodigt. Wij helpen u met de voorbereiding.",
+      },
+      {
+        question: "Moeten wij dicht voor een opnamedag?",
+        answer:
+          "Meestal niet. De dronevlucht en geregisseerde scènes plannen wij voor openingstijd, de rest nemen wij op terwijl u open bent.",
+      },
+      {
+        question: "Kunnen jullie genoeg content voor een heel jaar opnemen?",
+        answer:
+          "Vaak lukt dat in een of twee opnamedagen, met seizoenen en acties vooraf ingepland. Wilt u vaker nieuwe video's, dan plannen wij vaste opnamedagen in.",
+      },
+      {
+        question: "Wat kost een fotograaf of videograaf voor een speelhal of experience center?",
+        answer:
+          "Dat hangt af van het aantal opnamedagen, het aantal video's en of er een FPV-drone bij komt. U ontvangt vooraf een offerte op maat.",
+      },
+    ],
+    related: [
+      { label: "Fotograaf en videograaf voor pretparken", href: "/pretparken/" },
+      { label: "FPV-dronevideo", href: "/fpv-drone/" },
+      { label: "Fotograaf of videograaf inhuren: waar let u op", href: "/fotograaf-videograaf-inhuren/" },
     ],
   },
 ];

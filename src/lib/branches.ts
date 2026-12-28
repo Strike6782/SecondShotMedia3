@@ -1,5 +1,5 @@
 import type { DayStep } from "@/lib/page-content";
-import type { BranchLogo, BranchTestimonial, FaqItem, RelatedLink } from "@/lib/types";
+import type { BranchLogo, BranchTestimonial, ContentSection, FaqItem, RelatedLink } from "@/lib/types";
 
 // Categories: marketing copy, SEO and page images.
 // Portfolio media (video's, foto-albums) staat in content/portfolio.json.
@@ -23,6 +23,8 @@ export type BranchConfig = {
   introTitle: string;
   introParagraphs: string[];
   deliverables: string[];
+  /** Extra text blocks below the deliverables. */
+  sections?: ContentSection[];
   faqs: FaqItem[];
   /** Replaces the standard event-day timeline when this category works differently. */
   process?: { title: string; steps: DayStep[] };
@@ -40,6 +42,7 @@ export const branches: BranchConfig[] = [
     related: [
       { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
     ],
     href: "/zakelijke-evenementen/",
@@ -245,6 +248,7 @@ export const branches: BranchConfig[] = [
   {
     slug: "pretparken",
     related: [
+      { label: "Speelhallen, experience centers en andere indoor leisure", href: "/indoor-leisure-fotograaf-videograaf/" },
       { label: "FPV-dronevideo", href: "/fpv-drone/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
       { label: "Eventfotograaf in Vlaardingen", href: "/evenementen-fotograaf-videograaf-vlaardingen/" },
@@ -252,11 +256,11 @@ export const branches: BranchConfig[] = [
     href: "/pretparken/",
     title: "Pretparken en dagjes uit",
     navLabel: "Pretparken",
-    seoTitle: "Content voor pretparken en dagattracties",
+    seoTitle: "Fotograaf en videograaf voor pretparken en attracties",
     seoDescription:
-      "Foto, video en social content voor pretparken, dagattracties en seizoensevents. Reels voor TikTok en Instagram, campagnebeelden en FPV-dronevluchten.",
+      "Fotograaf en videograaf voor pretparken, dagattracties en seizoensevents. Reels, campagnebeelden en FPV-drone, onder andere voor Hellendoorn en Drievliet.",
     summary: "Social content, campagnebeelden en FPV-dronevluchten voor parken, attracties en seizoensevents.",
-    heroTitle: "Content voor pretparken en dagjes uit",
+    heroTitle: "Fotograaf en videograaf voor pretparken",
     heroSubtitle:
       "Reels, campagnebeelden en FPV-dronevluchten voor pretparken, dagattracties en seizoensevents zoals Halloween en winter.",
     heroImage: "/gallery/pretparken/De-Vaste-Clique-IB-88.jpg",
@@ -265,6 +269,35 @@ export const branches: BranchConfig[] = [
     introParagraphs: [
       "Wij helpen pretparken en dagattracties om structureel zichtbaar te zijn op TikTok en Instagram, met een vaste stroom reels die past bij uw park en uw bezoekers. Daarnaast maken wij campagnebeelden en content rond openingen en seizoensevents.",
       "Wij werkten onder andere voor Avonturenpark Hellendoorn, Familiepark Drievliet, Halloween Vlaardingen, Halloween Rosmalen en Theme Park Science.",
+    ],
+    sections: [
+      {
+        title: "Wat wij voor parken maakten",
+        items: [
+          {
+            title: "Avonturenpark Hellendoorn",
+            text: "Reels zoals de top 3 spannendste attracties en een sketch met de mascottes, en FPV-dronebeelden van de vuurwerkshow.",
+          },
+          {
+            title: "Familiepark Drievliet",
+            text: "Reels rond de opening van de StoomCycloon en een onride in de Formule X.",
+          },
+          {
+            title: "Halloween Vlaardingen en Rosmalen",
+            text: "Aftermovies en promotievideo's van spookhuizen, acteurs en publiek, vooral in het donker.",
+          },
+          {
+            title: "Theme Park Science",
+            text: "Video's over onder andere de Efteling, de opbouw van een kermisattractie en de opening van het overdekte pretpark Bommelwereld.",
+          },
+        ],
+      },
+      {
+        title: "Bereik van onze social video's",
+        paragraphs: [
+          "De korte social video's die wij in 2026 maakten, haalden samen gemiddeld 1,13 miljoen weergaven per maand. 19 video's kwamen boven de 100.000 weergaven en de best presterende video haalde er 911.000.",
+        ],
+      },
     ],
     deliverables: [
       "Reels en shortform video voor TikTok, Instagram en YouTube Shorts",
@@ -316,6 +349,11 @@ export const branches: BranchConfig[] = [
         question: "Kunnen jullie ook eenmalig iets maken?",
         answer:
           "Ja. Bijvoorbeeld voor de opening van een nieuwe attractie, een seizoensevent of een campagne. U ontvangt dan een voorstel op maat.",
+      },
+      {
+        question: "Werken jullie ook voor speelhallen en experience centers?",
+        answer:
+          "Ja. Voor indoor locaties zoals speelhallen, trampolineparken, experience centers en musea hebben wij een aparte pagina, omdat licht, ruimte en privacy daar om een andere aanpak vragen.",
       },
       {
         question: "Leveren jullie ook foto's?",

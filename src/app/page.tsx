@@ -17,7 +17,7 @@ import { getFeaturedYoutubeVideos } from "@/lib/portfolio";
 export const metadata = buildPageMetadata({
   title: "Eventfotograaf en videograaf uit Utrecht | Second Shot Media",
   description:
-    "Foto en video voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Eerste selectie dezelfde dag, album binnen 24 uur. Utrecht en heel Nederland.",
+    "Foto en video voor zakelijke events, bedrijfsfeesten, festivals en leisure. Eerste selectie dezelfde dag, album binnen 24 uur. Utrecht en heel Nederland.",
   path: "/",
   absoluteTitle: true,
 });
@@ -43,7 +43,7 @@ export default async function Home() {
       <Hero
         size="home"
         title={"Foto en video van uw event.\nNog dezelfde dag opgeleverd."}
-        subtitle="Second Shot Media is eventfotograaf en videograaf voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Gevestigd in Utrecht, actief in heel Nederland."
+        subtitle="Second Shot Media is eventfotograaf en videograaf voor zakelijke events, bedrijfsfeesten, festivals, pretparken en andere leisure. Gevestigd in Utrecht, actief in heel Nederland."
         image="/gallery/zakelijk/Cybersec---Second-Shot-Media-7.jpg"
         imageAlt="Spreker op het podium van een beurs voor een vol publiek"
         secondary={{ label: "Bekijk ons werk", href: "#events" }}

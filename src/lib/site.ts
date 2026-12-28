@@ -9,6 +9,8 @@ export const CONTACT_FORM_HREF = "/over-en-contact/#contact";
 export const OFFERTE_MAILTO = `mailto:${CONTACT_EMAIL}`;
 export const CONTACT_INSTAGRAM = "https://instagram.com/secondshotmedia";
 export const CONTACT_LINKEDIN = "https://www.linkedin.com/in/ivan-balkenende/";
+/** Google Business Profile of Second Shot Media. */
+export const CONTACT_GOOGLE = "https://www.google.com/maps?cid=16310138046974032934";
 export const KVK = "92016421";
 export const BTW_ID = "NL004604590B73";
 export const FOUNDING_YEAR = "2020";
@@ -24,7 +26,7 @@ export const SITE_TAGLINE = "Elk bijzonder moment verdient een tweede kans om te
 export const AGENCY_TAGLINE = "Foto en video voor events";
 
 export const AGENCY_DEFINITION =
-  "Second Shot Media legt zakelijke events, bedrijfsfeesten, festivals en pretparken vast in foto en video. Gevestigd in Utrecht, actief door heel Nederland, met Ivan Balkenende als vast aanspreekpunt van aanvraag tot levering.";
+  "Second Shot Media legt zakelijke events, bedrijfsfeesten, festivals, pretparken en andere leisurelocaties vast in foto en video. Gevestigd in Utrecht, actief door heel Nederland, met Ivan Balkenende als vast aanspreekpunt van aanvraag tot levering.";
 
 // Drop a group photo at this path and the team sections show it automatically.
 export const TEAM_PHOTO = "/images/team.jpg";

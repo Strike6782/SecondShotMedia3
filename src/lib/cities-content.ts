@@ -25,9 +25,9 @@ export const cityContentMap: Record<string, CityContent> = {
     localProof:
       "Vanuit Utrecht werken wij voor beurzen in de Jaarbeurs, congressen en bedrijfsfeesten in de stad. Kort op de bal, ook bij vroege opbouw.",
     venues: ["de Jaarbeurs", "TivoliVredenburg", "het Beatrix Theater"],
-    seoTitle: "Eventfotograaf Utrecht voor beurs, congres en feest",
+    seoTitle: "Eventfotograaf en videograaf in Utrecht voor beurs en congres",
     seoDescription:
-      "Eventfotograaf in Utrecht voor beurzen, congressen en bedrijfsfeesten, zoals vakbeurs WoTS in de Jaarbeurs. Foto en video, album binnen 24 uur.",
+      "Eventfotograaf en videograaf in Utrecht voor beurzen, congressen en feesten, zoals vakbeurs WoTS in de Jaarbeurs. Foto en video, album binnen 24 uur.",
     work: {
       intro:
         "In de Jaarbeurs legden wij in 2026 vakbeurs WoTS vast, in foto en video. Een selectie van de beursvloer en de aftermovie.",

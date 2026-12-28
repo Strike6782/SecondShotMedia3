@@ -9,6 +9,8 @@ interface HeroProps {
   subtitle: string;
   image?: string;
   imageAlt?: string;
+  /** The photo shows people: make the hero taller and keep their faces above the text. */
+  portrait?: boolean;
   /** Show the request button (and an optional secondary link). */
   showCta?: boolean;
   secondary?: { label: string; href: string };
@@ -22,6 +24,7 @@ export function Hero({
   subtitle,
   image,
   imageAlt = "",
+  portrait = false,
   showCta = true,
   secondary,
   className,
@@ -33,13 +36,20 @@ export function Hero({
     <section
       className={cn(
         "relative isolate flex overflow-hidden bg-ink text-ink-foreground",
-        image ? (tall ? "min-h-[78svh]" : "min-h-[62svh]") : "min-h-[38svh]",
+        image ? (portrait ? "min-h-[90svh]" : tall ? "min-h-[78svh]" : "min-h-[62svh]") : "min-h-[38svh]",
         className
       )}
     >
       {image && (
         <>
-          <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className={cn("-z-20 object-cover", portrait && "object-[38%_12%] md:object-[50%_12%]")}
+          />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0f1a2b] via-[#0f1a2b]/55 to-[#0f1a2b]/10" />
         </>
       )}

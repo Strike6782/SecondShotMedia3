@@ -60,6 +60,7 @@ export async function BranchPage({ branch }: BranchPageProps) {
         subtitle={branch.heroSubtitle}
         image={branch.heroImage}
         imageAlt={branch.heroImageAlt}
+        portrait={branch.heroPortrait}
         secondary={{ label: "Zo werken wij", href: "/werkwijze/" }}
       />
 

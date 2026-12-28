@@ -20,6 +20,8 @@ export type BranchConfig = {
   heroSubtitle: string;
   heroImage: string;
   heroImageAlt: string;
+  /** The hero photo shows people whose faces must stay visible above the text. */
+  heroPortrait?: boolean;
   introTitle: string;
   introParagraphs: string[];
   deliverables: string[];

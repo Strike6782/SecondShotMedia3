@@ -1,4 +1,5 @@
 import type { BranchConfig } from "@/lib/branches";
+import { TEAM_PHOTO } from "@/lib/site";
 
 // Pages for one specific service people search for. They use the same template as the event types
 // in branches.ts, but pick their own photos and videos and do not appear in the main menu.
@@ -211,8 +212,9 @@ export const servicePages: ServicePageConfig[] = [
     heroTitle: "Videograaf in Utrecht voor zakelijke evenementen",
     heroSubtitle:
       "Aftermovies, recaps, interviews en verticale video van uw beurs, congres of bedrijfsfeest. Gevestigd in Utrecht, met één vast aanspreekpunt.",
-    heroImage: "/gallery/zakelijk/WoTS-2026-Laboratory---Second-Shot-Media---83.jpg",
-    heroImageAlt: "Spreker in gesprek met het publiek tijdens vakbeurs WoTS 2026 in de Jaarbeurs Utrecht",
+    heroImage: TEAM_PHOTO,
+    heroImageAlt: "Team van Second Shot Media met camera's en microfoon tijdens vakbeurs WoTS 2026 in de Jaarbeurs Utrecht",
+    heroPortrait: true,
     introTitle: "Eén evenement, video voor maanden.",
     introParagraphs: [
       "Second Shot Media is videograaf en fotograaf in Utrecht. Wij filmen beurzen, congressen, netwerkbijeenkomsten, jubilea en bedrijfsfeesten. Vooraf bespreken wij waar u de video voor gebruikt: terugblikken, deelnemers werven voor de volgende editie, interne communicatie of LinkedIn.",

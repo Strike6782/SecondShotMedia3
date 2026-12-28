@@ -276,11 +276,11 @@ export const branches: BranchConfig[] = [
         items: [
           {
             title: "Avonturenpark Hellendoorn",
-            text: "Reels zoals de top 3 spannendste attracties en een sketch met de mascottes, en FPV-dronebeelden van de vuurwerkshow.",
+            text: "Social content over het Halloween-evenement, de attracties, de horeca en de mascottes. Bijvoorbeeld de top 3 spannendste attracties en een sketch met de mascottes. Ook maakten wij FPV-dronebeelden van de vuurwerkshow.",
           },
           {
             title: "Familiepark Drievliet",
-            text: "Reels rond de opening van de StoomCycloon en een onride in de Formule X.",
+            text: "Het hele seizoen maakten wij social content voor het park. Bijvoorbeeld reels rond de opening van de StoomCycloon en een onride in de Formule X.",
           },
           {
             title: "Halloween Vlaardingen en Rosmalen",

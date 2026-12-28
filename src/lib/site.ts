@@ -13,7 +13,6 @@ export const CONTACT_LINKEDIN = "https://www.linkedin.com/in/ivan-balkenende/";
 export const CONTACT_GOOGLE = "https://www.google.com/maps?cid=16310138046974032934";
 export const KVK = "92016421";
 export const BTW_ID = "NL004604590B73";
-export const FOUNDING_YEAR = "2020";
 
 // Business address (matches algemene voorwaarden).
 export const BUSINESS_STREET = "Cambridgelaan 293";

@@ -249,8 +249,17 @@ export const servicePages: ServicePageConfig[] = [
     ],
     photos: [
       "pretparken/De-Vaste-Clique-IB-1.jpg",
-      "pretparken/De-Vaste-Clique-IB-88.jpg",
+      "zakelijk/WoTS-2026-Industry---Second-Shot-Media---125.jpg",
       "pretparken/Thorpe-Park---Second-Shot-Media-3.jpg",
+      "zakelijk/WoTS-2026-Industry---Second-Shot-Media---75.jpg",
+      "pretparken/De-Vaste-Clique-IB-88.jpg",
+      "zakelijk/Nico-Campus-2026---Second-Shot-Media-102.jpg",
+      "zakelijk/WoTS-2026-Industry---Second-Shot-Media---51.jpg",
+      "festivals/Gala-USKO---Second-Shot-Media-69.jpg",
+      "pretparken/EP-1.jpg",
+      "pretparken/Efteling-Sneeuw---Second-Shot-Media-69.jpg",
+      "pretparken/De-Vaste-Clique-IB-85.jpg",
+      "pretparken/Efteling-Sneeuw---Second-Shot-Media-26.jpg",
     ],
     videoIds: ["2PJ1USshijg", "chbEGoFNL9w", "TpxAfFtekbw", "eTnETBeKO_A"],
     process: {

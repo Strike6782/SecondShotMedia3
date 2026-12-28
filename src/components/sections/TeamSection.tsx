@@ -4,7 +4,7 @@ import Image from "next/image";
 import { TEAM_PHOTO } from "@/lib/site";
 
 const stats = [
-  { value: "7+", label: "jaar actief" },
+  { value: "7", label: "jaar actief" },
   { value: "220+", label: "events" },
   { value: "1.640+", label: "opgeleverde foto's" },
   { value: "415+", label: "opgeleverde video's" },
@@ -69,8 +69,8 @@ export function TeamSection() {
             <h2 className="display text-5xl sm:text-6xl">Eén gezicht, een heel team erachter.</h2>
             <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                Ivan Balkenende richtte Second Shot Media op in 2020 en legde sindsdien meer dan 220 events vast, van
-                stadsfeesten tot internationale events met 50.000 bezoekers.
+                Ivan Balkenende is de oprichter van Second Shot Media. In 7 jaar legde hij meer dan 220 events vast,
+                van stadsfeesten tot internationale events met 50.000 bezoekers.
               </p>
               <p>
                 Bij elke opdracht is hij uw aanspreekpunt: hij maakt het voorstel, brieft het team en staat vaak zelf

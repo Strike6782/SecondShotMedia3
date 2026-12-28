@@ -13,6 +13,7 @@ const PAGES: Record<string, string> = {
   "/": "2026-12-29",
   "/zakelijke-evenementen/": "2026-12-29",
   "/beurs-en-congresfotograaf/": "2026-12-29",
+  "/fotograaf-utrecht/": "2026-12-29",
   "/videograaf-utrecht/": "2026-12-29",
   "/aftermovie-laten-maken/": "2026-12-28",
   "/fpv-drone/": "2026-12-28",

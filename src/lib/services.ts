@@ -201,6 +201,104 @@ export const servicePages: ServicePageConfig[] = [
     ],
   },
   {
+    slug: "fotograaf-utrecht",
+    href: "/fotograaf-utrecht/",
+    title: "Fotograaf in Utrecht",
+    navLabel: "Fotograaf Utrecht",
+    seoTitle: "Fotograaf in Utrecht voor zakelijke evenementen",
+    seoDescription:
+      "Fotograaf in Utrecht voor congressen, netwerkborrels, beurzen en bedrijfsfeesten. Eerste selectie dezelfde dag, volledig bewerkt album binnen 24 uur.",
+    summary: "Fotografie van congressen, netwerkborrels, beurzen en bedrijfsfeesten in Utrecht.",
+    heroTitle: "Fotograaf in Utrecht voor zakelijke evenementen",
+    heroSubtitle:
+      "Congressen, netwerkborrels, beurzen en bedrijfsfeesten. De eerste foto's nog dezelfde dag, het volledige album binnen 24 uur.",
+    heroImage: "/gallery/zakelijk/Nico-Campus-2026---Second-Shot-Media-157.jpg",
+    heroImageAlt: "Gasten in gesprek tijdens een netwerkborrel in Utrecht",
+    heroPortrait: true,
+    introTitle: "Foto's waarop mensen zichzelf graag terugzien.",
+    introParagraphs: [
+      "Second Shot Media fotografeert zakelijke evenementen in Utrecht. Wij letten op de gesprekken, de lach na een goede vraag en de zaal die luistert, en net zo goed op de sprekers, partners en details die u nodig heeft voor uw verslag.",
+      "Wij kennen de stad en haar locaties. In de Jaarbeurs fotografeerden wij in 2026 vakbeurs WoTS, in Munthuys onder andere Nico Campus. Munthuys, het evenementengebouw in het Muntgebouw, vermeldt ons als partner voor fotografie en video.",
+      "Oprichter Ivan Balkenende bespreekt het programma met u en staat vaak zelf achter de camera. Lopen er zalen tegelijk, dan komt er een tweede fotograaf mee die in dezelfde stijl werkt.",
+    ],
+    deliverables: [
+      "Sprekers, publiek en vragenrondes",
+      "Netwerkmomenten en spontane gesprekken",
+      "Zaal, aankleding, catering en details",
+      "Groepsfoto's en portretten tijdens het evenement",
+      "Eerste selectie dezelfde dag, voor LinkedIn en pers",
+      "Volledig bewerkt album binnen 24 uur, in hoge resolutie en webformaat",
+    ],
+    sections: [
+      {
+        title: "Waarvoor bedrijven ons in Utrecht inschakelen",
+        items: [
+          {
+            title: "Congres of seminar",
+            text: "Sprekers scherp in beeld, ook in een donkere zaal en zonder flits waar dat kan. Plus het publiek, de workshops en de pauzes.",
+          },
+          {
+            title: "Netwerkborrel of relatie-evenement",
+            text: "Ongedwongen beelden van uw gasten, zonder dat iemand hoeft te poseren.",
+          },
+          {
+            title: "Beurs in de Jaarbeurs",
+            text: "De beursvloer, stands en demonstraties. Voor de organisatie of voor één exposant.",
+          },
+          {
+            title: "Bedrijfsfeest of jubileum",
+            text: "Van ontvangst en speech tot de volle dansvloer, sfeervol en herkenbaar.",
+          },
+        ],
+      },
+    ],
+    photos: [
+      "zakelijk/Nico-Campus-2026---Second-Shot-Media-158.jpg",
+      "zakelijk/WoTS-2026-Electronics---Second-Shot-Media---31.jpg",
+      "zakelijk/Nico-Campus-2026---Second-Shot-Media-102.jpg",
+      "zakelijk/WoTS-2026-Algemeen---Second-Shot-Media---2.jpg",
+      "zakelijk/Nico-Campus-2026---Second-Shot-Media-175.jpg",
+      "zakelijk/WoTS-2026-Laboratory---Second-Shot-Media---36.jpg",
+      "zakelijk/Nico-Campus-2026---Second-Shot-Media-97.jpg",
+      "zakelijk/WoTS-2026-Laboratory---Second-Shot-Media---83.jpg",
+      "zakelijk/Nico-Campus-2026---Second-Shot-Media-162.jpg",
+    ],
+    videoIds: [],
+    faqs: [
+      {
+        question: "Wat kost een fotograaf voor een evenement in Utrecht?",
+        answer:
+          "Dat hangt af van het aantal uren, het aantal fotografen en wat u met de foto's wilt doen. Stuur ons datum, locatie en programma, dan ontvangt u een offerte op maat.",
+      },
+      {
+        question: "Hoe snel ontvangen wij de foto's?",
+        answer:
+          "Een eerste selectie ontvangt u nog dezelfde dag. Het volledige bewerkte album volgt binnen 24 uur via een link die u kunt delen.",
+      },
+      {
+        question: "Op welke locaties in Utrecht fotografeerden jullie?",
+        answer:
+          "Onder andere in de Jaarbeurs, tijdens vakbeurs WoTS 2026, en in Munthuys, tijdens Nico Campus 2026. Een andere locatie bekijken wij vooraf, zodat wij weten hoe het licht en de ruimte zijn.",
+      },
+      {
+        question: "Werken jullie met flits?",
+        answer:
+          "Zo min mogelijk. Tijdens presentaties fotograferen wij zonder flits waar dat kan, zodat sprekers en publiek niet worden afgeleid.",
+      },
+      {
+        question: "Kunnen jullie ook filmen?",
+        answer:
+          "Ja. Voor een aftermovie, recap of interviews komt er een aparte videograaf mee. Fotograaf en videograaf volgen hetzelfde draaiboek.",
+      },
+    ],
+    related: [
+      { label: "Videograaf in Utrecht", href: "/videograaf-utrecht/" },
+      { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+      { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
+      { label: "Fotograaf inhuren: waar let u op?", href: "/fotograaf-videograaf-inhuren/" },
+    ],
+  },
+  {
     slug: "videograaf-utrecht",
     href: "/videograaf-utrecht/",
     title: "Videograaf in Utrecht",
@@ -308,7 +406,7 @@ export const servicePages: ServicePageConfig[] = [
     related: [
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
-      { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
+      { label: "Fotograaf in Utrecht", href: "/fotograaf-utrecht/" },
       { label: "FPV-dronevideo", href: "/fpv-drone/" },
     ],
   },

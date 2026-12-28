@@ -46,7 +46,7 @@ export const branches: BranchConfig[] = [
       { label: "Videograaf in Utrecht", href: "/videograaf-utrecht/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
-      { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
+      { label: "Fotograaf in Utrecht", href: "/fotograaf-utrecht/" },
     ],
     href: "/zakelijke-evenementen/",
     title: "Zakelijke events en bedrijfsfeesten",

@@ -26,7 +26,7 @@ export const cityContentMap: Record<string, CityContent> = {
     highlight: "Onze thuisbasis. Beurzen in de Jaarbeurs, congressen en bedrijfsfeesten in de stad.",
     localProof:
       "Vanuit Utrecht werken wij voor beurzen in de Jaarbeurs, congressen en bedrijfsfeesten in de stad. Kort op de bal, ook bij vroege opbouw.",
-    venues: ["de Jaarbeurs", "TivoliVredenburg", "het Beatrix Theater"],
+    venues: ["de Jaarbeurs", "Munthuys", "TivoliVredenburg", "het Beatrix Theater"],
     seoTitle: "Eventfotograaf en videograaf in Utrecht voor beurs en congres",
     seoDescription:
       "Eventfotograaf en videograaf in Utrecht voor beurzen, congressen en feesten, zoals vakbeurs WoTS in de Jaarbeurs. Foto en video, album binnen 24 uur.",
@@ -50,7 +50,7 @@ export const cityContentMap: Record<string, CityContent> = {
           },
           {
             title: "Werk in Utrecht",
-            text: "Vakbeurs WoTS 2026 in de Jaarbeurs, vier dagen in foto en video.",
+            text: "Vakbeurs WoTS 2026 in de Jaarbeurs en Nico Campus 2026 in Munthuys, waar wij als partner vermeld staan.",
           },
           {
             title: "Levering",
@@ -96,6 +96,7 @@ export const cityContentMap: Record<string, CityContent> = {
       },
     ],
     related: [
+      { label: "Fotograaf in Utrecht voor zakelijke evenementen", href: "/fotograaf-utrecht/" },
       { label: "Videograaf in Utrecht voor zakelijke evenementen", href: "/videograaf-utrecht/" },
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Speelhallen, experience centers en indoor leisure", href: "/indoor-leisure-fotograaf-videograaf/" },

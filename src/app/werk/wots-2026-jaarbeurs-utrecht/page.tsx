@@ -128,6 +128,7 @@ export default async function WotsPage() {
         <RelatedLinks
           links={[
             { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+            { label: "Videograaf in Utrecht", href: "/videograaf-utrecht/" },
             { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
             { label: "Eventfotograaf en videograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
           ]}

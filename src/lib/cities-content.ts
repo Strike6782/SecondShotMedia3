@@ -42,6 +42,27 @@ export const cityContentMap: Record<string, CityContent> = {
     },
     sections: [
       {
+        title: "Second Shot Media in het kort",
+        items: [
+          {
+            title: "Ervaring",
+            text: "7 jaar actief, met meer dan 220 vastgelegde events, tot 50.000 bezoekers.",
+          },
+          {
+            title: "Werk in Utrecht",
+            text: "Vakbeurs WoTS 2026 in de Jaarbeurs, vier dagen in foto en video.",
+          },
+          {
+            title: "Levering",
+            text: "Eerste selectie foto's dezelfde dag, het volledige bewerkte album binnen 24 uur.",
+          },
+          {
+            title: "Aanspreekpunt",
+            text: "Oprichter Ivan Balkenende, met een vaste poule fotografen, videografen en editors voor grotere events.",
+          },
+        ],
+      },
+      {
         title: "Eventfotograaf in Utrecht",
         paragraphs: [
           "Utrecht is onze thuisbasis. Vanuit de stad zijn wij snel op locatie, ook als de opbouw vroeg begint. Wij fotograferen beurzen, congressen, seminars, netwerkborrels, jubilea en personeelsfeesten, rustig en zonder flits waar dat kan.",
@@ -75,6 +96,7 @@ export const cityContentMap: Record<string, CityContent> = {
       },
     ],
     related: [
+      { label: "Videograaf in Utrecht voor zakelijke evenementen", href: "/videograaf-utrecht/" },
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Speelhallen, experience centers en indoor leisure", href: "/indoor-leisure-fotograaf-videograaf/" },
       { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },

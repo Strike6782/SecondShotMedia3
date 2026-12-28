@@ -41,6 +41,7 @@ export const branches: BranchConfig[] = [
     slug: "zakelijke-evenementen",
     related: [
       { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+      { label: "Videograaf in Utrecht", href: "/videograaf-utrecht/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },

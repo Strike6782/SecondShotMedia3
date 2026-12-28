@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/lib/types";
+import type { ContentSection, FaqItem } from "@/lib/types";
 
 // Copy for the homepage, werkwijze, over/contact, werken-bij and city pages.
 // Portfolio video's en foto's staan in content/portfolio.json.
@@ -9,6 +9,31 @@ export type DayStep = {
   title: string;
   text: string;
 };
+
+/** Named work in plain text, so visitors (and search engines) see at a glance who we worked for. */
+export const homeWork: ContentSection[] = [
+  {
+    title: "Wat wij onder andere vastlegden",
+    items: [
+      {
+        title: "Beurzen en zakelijke events",
+        text: "Vakbeurs WoTS 2026 in de Jaarbeurs Utrecht, Cybersec, Nico Campus en het jubileumfeest van DakAccent.",
+      },
+      {
+        title: "Pretparken",
+        text: "Het hele seizoen social content voor Familiepark Drievliet. Voor Avonturenpark Hellendoorn content over Halloween, attracties, horeca en mascottes.",
+      },
+      {
+        title: "Festivals en publieksevenementen",
+        text: "Koningsdag, Bevrijdingsdag en Dias Latinos op het Hof in Amersfoort, Halloween Vlaardingen en Halloween Rosmalen.",
+      },
+      {
+        title: "Internationaal",
+        text: "World Scout Jamboree in Zuid-Korea en Spejdernes Lejr in Denemarken, met tot 50.000 bezoekers.",
+      },
+    ],
+  },
+];
 
 export const eventDay: DayStep[] = [
   {

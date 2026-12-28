@@ -1,6 +1,6 @@
 # Second Shot Media
 
-Website voor [Second Shot Media](https://secondshotmedia.nl) — content agency voor fotografie en videografie (leisure, events, gala's, zakelijke evenementen).
+Website voor [Second Shot Media](https://www.secondshotmedia.nl) — fotograaf en videograaf uit Utrecht voor zakelijke events, bedrijfsfeesten, festivals, pretparken en andere leisure.
 
 **Stack:** Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript.
 

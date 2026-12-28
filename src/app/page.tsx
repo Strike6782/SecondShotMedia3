@@ -6,11 +6,12 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { EventDay } from "@/components/sections/EventDay";
 import { HomePortfolio, type PortfolioPhoto } from "@/components/sections/HomePortfolio";
 import { TeamSection } from "@/components/sections/TeamSection";
+import { ContentSections } from "@/components/seo/ContentSections";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { branches } from "@/lib/branches";
 import { buildPageMetadata } from "@/lib/metadata-helpers";
-import { eventDay, homeContent } from "@/lib/page-content";
+import { eventDay, homeContent, homeWork } from "@/lib/page-content";
 import { getGalleryImagesForBranch } from "@/lib/gallery";
 import { getFeaturedYoutubeVideos } from "@/lib/portfolio";
 
@@ -126,7 +127,8 @@ export default async function Home() {
         </section>
       )}
 
-      <div className="container max-w-screen-2xl py-20 md:py-28">
+      <div className="container max-w-screen-2xl space-y-20 py-20 md:py-28">
+        <ContentSections sections={homeWork} />
         <FaqSection items={homeContent.faqs} />
       </div>
 

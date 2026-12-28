@@ -15,13 +15,13 @@ export const servicePages: ServicePageConfig[] = [
     href: "/beurs-en-congresfotograaf/",
     title: "Beurs- en congresfotografie",
     navLabel: "Beurs en congres",
-    seoTitle: "Beursfotograaf en congresfotograaf",
+    seoTitle: "Beursfotograaf in de Jaarbeurs Utrecht en heel Nederland",
     seoDescription:
-      "Beursfotograaf en congresfotograaf uit Utrecht. Beursvloer, stands en sprekers in foto en video. Eerste selectie dezelfde dag, volledig album binnen 24 uur.",
+      "Beursfotograaf en congresfotograaf uit Utrecht, onder andere voor vakbeurs WoTS in de Jaarbeurs. Eerste selectie dezelfde dag, volledig album binnen 24 uur.",
     summary: "Beursvloer, stands, sprekers en netwerkmomenten in foto en video.",
     heroTitle: "Beursfotograaf en congresfotograaf",
     heroSubtitle:
-      "Beursvloer, stands, sprekers en gesprekken, vastgelegd door één team. De eerste beelden ontvangt u nog dezelfde dag.",
+      "In de Jaarbeurs Utrecht en op beurslocaties door heel Nederland. Beursvloer, stands en sprekers, met de eerste beelden nog dezelfde dag.",
     heroImage: "/gallery/zakelijk/WoTS-2026-Laboratory---Second-Shot-Media---36.jpg",
     heroImageAlt: "Bezoekers bij een stand op vakbeurs WoTS 2026 in de Jaarbeurs Utrecht",
     introTitle: "Laat zien hoe vol het was, en waar het over ging.",
@@ -37,6 +37,24 @@ export const servicePages: ServicePageConfig[] = [
       "Netwerkborrel, ontvangst en registratie",
       "Mappen per stand, spreker of sponsor op verzoek",
       "Aftermovie, sprekershighlights en korte interviews",
+    ],
+    sections: [
+      {
+        title: "Fotograaf voor uw beurs in de Jaarbeurs Utrecht",
+        paragraphs: [
+          "Second Shot Media is gevestigd in Utrecht. In september 2026 fotografeerden en filmden wij in de Jaarbeurs vakbeurs WoTS: vier dagen, met drie werelden onder één dak. Wij legden de beursvloer, stands, demonstraties en sprekers per wereld vast, zodat elke wereld eigen beelden heeft.",
+        ],
+        items: [
+          {
+            title: "Voor organisatoren",
+            text: "De hele beurs in beeld, van opbouw en opening tot sprekers en netwerkborrel. Met meerdere fotografen als hallen tegelijk lopen.",
+          },
+          {
+            title: "Voor exposanten",
+            text: "Uw stand met bezoekers, demonstraties en gesprekken, plus teamfoto's en korte video's voor LinkedIn.",
+          },
+        ],
+      },
     ],
     photos: [
       "zakelijk/WoTS-Overzicht---Second-Shot-Media---5.jpg",
@@ -182,6 +200,117 @@ export const servicePages: ServicePageConfig[] = [
     ],
   },
   {
+    slug: "videograaf-utrecht",
+    href: "/videograaf-utrecht/",
+    title: "Videograaf in Utrecht",
+    navLabel: "Videograaf Utrecht",
+    seoTitle: "Videograaf in Utrecht voor zakelijke evenementen",
+    seoDescription:
+      "Videograaf in Utrecht voor beurzen, congressen en bedrijfsfeesten. Aftermovie, recap, interviews en verticale video, zoals voor vakbeurs WoTS in de Jaarbeurs.",
+    summary: "Aftermovies, recaps en interviews van zakelijke evenementen in Utrecht en de rest van Nederland.",
+    heroTitle: "Videograaf in Utrecht voor zakelijke evenementen",
+    heroSubtitle:
+      "Aftermovies, recaps, interviews en verticale video van uw beurs, congres of bedrijfsfeest. Gevestigd in Utrecht, met één vast aanspreekpunt.",
+    heroImage: "/gallery/zakelijk/WoTS-2026-Laboratory---Second-Shot-Media---83.jpg",
+    heroImageAlt: "Spreker in gesprek met het publiek tijdens vakbeurs WoTS 2026 in de Jaarbeurs Utrecht",
+    introTitle: "Eén evenement, video voor maanden.",
+    introParagraphs: [
+      "Second Shot Media is videograaf en fotograaf in Utrecht. Wij filmen beurzen, congressen, netwerkbijeenkomsten, jubilea en bedrijfsfeesten. Vooraf bespreken wij waar u de video voor gebruikt: terugblikken, deelnemers werven voor de volgende editie, interne communicatie of LinkedIn.",
+      "In de Jaarbeurs maakten wij in 2026 drie video's voor vakbeurs WoTS: een welkomstvideo voor bezoekers, een korte aftermovie en een uitgebreide aftermovie. Ook maakten wij de recap van Nico Campus en de video van het jubileumfeest van DakAccent. U bekijkt ze hieronder.",
+      "Oprichter Ivan Balkenende is van aanvraag tot levering uw aanspreekpunt en staat vaak zelf achter de camera. Bij meerdere zalen of een vol programma komt er een team mee dat met hetzelfde draaiboek werkt.",
+    ],
+    deliverables: [
+      "Aftermovie of recap voor website en presentaties (16:9)",
+      "Verticale video voor LinkedIn, Instagram en TikTok (9:16)",
+      "Interviews met sprekers, bezoekers en exposanten",
+      "Highlights van presentaties en panelgesprekken",
+      "Gelicenseerde muziek en één revisieronde",
+      "Foto's en FPV-dronebeelden als aanvulling",
+    ],
+    sections: [
+      {
+        title: "Welke video past bij uw evenement",
+        items: [
+          {
+            title: "Beurs of vakevent",
+            text: "Een korte aftermovie voor een snelle indruk en een langere voor exposanten en partners. Vooraf eventueel een welkomstvideo voor bezoekers.",
+          },
+          {
+            title: "Congres of seminar",
+            text: "Een recap met de kern van het programma, plus losse fragmenten van sprekers die u weken later nog kunt delen.",
+          },
+          {
+            title: "Bedrijfsfeest of jubileum",
+            text: "Een sfeervolle video met speeches, ontmoetingen en de dansvloer, voor collega's en intranet.",
+          },
+          {
+            title: "Opening of locatie",
+            text: "Een FPV-vlucht in één shot door uw pand of over het terrein, als de regels en de plek dat toelaten.",
+          },
+        ],
+      },
+    ],
+    photos: [],
+    videoIds: ["4VctvA3SmZA", "vxyrHKqrdY4", "aNZTnpKJAdg", "9MI7c_85K7A", "K5gq4xvPur8", "KuTGphB3CDw"],
+    process: {
+      title: "Van aanvraag tot video",
+      steps: [
+        {
+          when: "Vooraf",
+          title: "Doel en draaiboek",
+          text: "U vertelt wat u met de video wilt. Wij maken een voorstel en leggen vast welke momenten erin moeten.",
+        },
+        {
+          when: "Op de dag",
+          title: "Filmen",
+          text: "Wij werken compact, zodat uw programma gewoon doorgaat en gasten weinig van ons merken.",
+        },
+        {
+          when: "Na het evenement",
+          title: "Montage",
+          text: "Een heldere opbouw, muziek die past en beeld in de stijl van uw organisatie.",
+        },
+        {
+          when: "In overleg",
+          title: "Revisie en levering",
+          text: "U geeft feedback op de eerste versie en ontvangt de video in alle afgesproken formaten.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: "Wat kost een videograaf in Utrecht?",
+        answer:
+          "Dat hangt af van het aantal uren op locatie, het aantal videografen, de versies die u nodig heeft en extra's zoals een FPV-drone. U ontvangt vooraf een offerte op maat, zodat u weet waar u aan toe bent.",
+      },
+      {
+        question: "Filmen jullie in de Jaarbeurs Utrecht?",
+        answer:
+          "Ja. In 2026 filmden wij er vakbeurs WoTS, die vier dagen duurde. Dat leverde een welkomstvideo, een aftermovie en een uitgebreide aftermovie op.",
+      },
+      {
+        question: "Kunnen jullie ook foto's maken?",
+        answer:
+          "Ja. Foto en video boekt u los of samen. Bij een combinatie komen er een aparte fotograaf en videograaf die hetzelfde draaiboek volgen. Van de foto's ontvangt u dezelfde dag een eerste selectie en binnen 24 uur het volledige album.",
+      },
+      {
+        question: "Wanneer is de video klaar?",
+        answer:
+          "De oplevertermijn spreken wij per project met u af. Heeft u een vaste deadline, geef die dan bij de aanvraag door.",
+      },
+      {
+        question: "Werken jullie ook buiten Utrecht?",
+        answer: "Ja. Wij zijn gevestigd in Utrecht en filmen door heel Nederland, en op aanvraag in het buitenland.",
+      },
+    ],
+    related: [
+      { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
+      { label: "FPV-dronevideo", href: "/fpv-drone/" },
+    ],
+  },
+  {
     slug: "indoor-leisure-fotograaf-videograaf",
     href: "/indoor-leisure-fotograaf-videograaf/",
     title: "Speelhallen, experience centers en indoor leisure",
@@ -190,16 +319,15 @@ export const servicePages: ServicePageConfig[] = [
     seoDescription:
       "Fotograaf en videograaf voor indoor speelhallen, trampolineparken, experience centers, musea en andere leisure. Foto, reels en FPV-drone in één opnamedag.",
     summary: "Foto, reels en FPV-drone voor speelhallen, trampolineparken, experience centers en musea.",
-    heroTitle: "Fotograaf en videograaf voor indoor leisure",
+    heroTitle: "Fotograaf en videograaf voor speelhallen en experience centers",
     heroSubtitle:
-      "Voor indoor speelhallen, trampolineparken, experience centers, musea en andere dagjes uit. Beelden die laten voelen hoe het is om er te zijn.",
+      "Ook voor trampolineparken, overdekte pretparken, musea en andere indoor uitjes. Beelden die laten voelen hoe het is om er te zijn.",
     heroImage: "/gallery/pretparken/De-Vaste-Clique-IB-50.jpg",
     heroImageAlt: "Bezoeker kruipt lachend door de draaiende ton van een funhouse",
     introTitle: "Niemand boekt een lege ruimte. Laat het plezier zien.",
     introParagraphs: [
       "Ouders, vriendengroepen en bedrijven beslissen op basis van uw foto's en video's of zij bij u komen. Een foto van een lege hal vertelt hoe groot het is, maar niet hoe leuk het is. Daarom fotograferen en filmen wij de activiteit zelf: mensen die klimmen, springen, racen, puzzelen en lachen.",
       "Binnen filmen is een vak apart. Het licht is vaak gekleurd, donker of gemengd, ruimtes zijn krap en alles beweegt. Wij kennen dat van attracties, spookhuizen, beurshallen en donkere zalen, en stemmen camera, licht en route daarop af.",
-      "Voor Theme Park Science werkten wij mee aan de video over de opening van Bommelwereld, een overdekt pretpark in Groenlo. Voor Avonturenpark Hellendoorn en Familiepark Drievliet maakten wij reels en andere content. Die ervaring nemen wij mee naar uw locatie.",
     ],
     deliverables: [
       "Foto's van activiteiten, sfeer, horeca en feestjes",
@@ -210,6 +338,27 @@ export const servicePages: ServicePageConfig[] = [
       "Beelden voor kinderfeestjes, groepen en bedrijfsuitjes",
     ],
     sections: [
+      {
+        title: "Onze ervaring met indoor attracties en leisure",
+        items: [
+          {
+            title: "Bommelwereld, overdekt pretpark in Groenlo",
+            text: "Voor Theme Park Science werkten wij mee aan de video over de opening van dit indoor pretpark. De video staat hieronder.",
+          },
+          {
+            title: "De Windjager, indoor attractie in Madurodam",
+            text: "Ook aan de video over deze overdekte darkride werkten wij mee voor Theme Park Science.",
+          },
+          {
+            title: "Spookhuizen en Halloween",
+            text: "Aftermovies van Halloween Vlaardingen en Halloween Rosmalen. Acteurs, effecten en publiek, vooral in het donker.",
+          },
+          {
+            title: "Familiepark Drievliet en Avonturenpark Hellendoorn",
+            text: "Het hele seizoen social content voor Drievliet. Voor Hellendoorn social content over het Halloween-evenement, de attracties, de horeca en de mascottes.",
+          },
+        ],
+      },
       {
         title: "Wat werkt per type locatie",
         items: [
@@ -288,6 +437,11 @@ export const servicePages: ServicePageConfig[] = [
       ],
     },
     faqs: [
+      {
+        question: "Hebben jullie ervaring met indoor attracties?",
+        answer:
+          "Ja. Wij werkten mee aan video's over het overdekte pretpark Bommelwereld en de indoor attractie De Windjager in Madurodam, beide voor Theme Park Science. Ook filmden wij spookhuizen tijdens Halloween en maakten wij social content voor Drievliet en Hellendoorn.",
+      },
       {
         question: "Kunnen jullie met een drone binnen vliegen?",
         answer:

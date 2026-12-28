@@ -1,5 +1,6 @@
 // Site-wide constants for URLs, contact, and entity data (SEO / schema).
-export const SITE_URL = "https://secondshotmedia.nl";
+// Must match the domain Vercel serves (secondshotmedia.nl redirects to www), or canonicals and the sitemap point at a redirect.
+export const SITE_URL = "https://www.secondshotmedia.nl";
 export const SITE_NAME = "Second Shot Media";
 export const CONTACT_EMAIL = "ivan@secondshotmedia.nl";
 

@@ -1,10 +1,21 @@
+import type { FaqItem, RelatedLink } from "@/lib/types";
+
 // City-specific content for SEO landing pages (local proof and unique copy).
+// Only list work that was really made in that city: a page with own photos and video is worth far more
+// than the same text with another city name.
 export type CityContent = {
   slug: string;
   highlight: string;
   localProof?: string;
   /** Well-known event venues in the city, mentioned as examples (not as past clients). */
   venues?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Work made in this city. Photos as "folder/file.jpg", videos by id from content/portfolio.json. */
+  work?: { intro: string; photos?: string[]; videoIds?: string[] };
+  /** Questions about this city, shown before the general ones. */
+  faqs?: FaqItem[];
+  related?: RelatedLink[];
 };
 
 export const cityContentMap: Record<string, CityContent> = {
@@ -14,12 +25,45 @@ export const cityContentMap: Record<string, CityContent> = {
     localProof:
       "Vanuit Utrecht werken wij voor beurzen in de Jaarbeurs, congressen en bedrijfsfeesten in de stad. Kort op de bal, ook bij vroege opbouw.",
     venues: ["de Jaarbeurs", "TivoliVredenburg", "het Beatrix Theater"],
+    seoTitle: "Eventfotograaf Utrecht voor beurs, congres en feest",
+    seoDescription:
+      "Eventfotograaf in Utrecht voor beurzen, congressen en bedrijfsfeesten, zoals vakbeurs WoTS in de Jaarbeurs. Foto en video, album binnen 24 uur.",
+    work: {
+      intro:
+        "In de Jaarbeurs legden wij in 2026 vakbeurs WoTS vast, in foto en video. Een selectie van de beursvloer en de aftermovie.",
+      photos: [
+        "zakelijk/WoTS-2026-Algemeen---Second-Shot-Media---2.jpg",
+        "zakelijk/WoTS-2026-Industry---Second-Shot-Media---20.jpg",
+        "zakelijk/WoTS-2026-Laboratory---Second-Shot-Media---36.jpg",
+      ],
+      videoIds: ["4VctvA3SmZA", "aNZTnpKJAdg"],
+    },
+    faqs: [
+      {
+        question: "Fotograferen jullie in de Jaarbeurs Utrecht?",
+        answer:
+          "Ja. In 2026 legden wij er vakbeurs WoTS vast, met foto's, een aftermovie en een welkomstvideo voor bezoekers.",
+      },
+    ],
+    related: [
+      { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+      { label: "Zakelijke events en bedrijfsfeesten", href: "/zakelijke-evenementen/" },
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+    ],
   },
   amsterdam: {
     slug: "amsterdam",
     highlight: "Congressen, bedrijfsfeesten en festivals, onder andere tijdens ADE.",
     localProof: "In Amsterdam werkten wij onder andere tijdens ADE.",
     venues: ["RAI Amsterdam", "de Beurs van Berlage", "de Ziggo Dome"],
+    work: {
+      intro: "Een promovideo voor een dj, gefilmd tijdens Amsterdam Dance Event.",
+      videoIds: ["i6PQazSqF7Y"],
+    },
+    related: [
+      { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+      { label: "Foto en video voor festivals", href: "/festivals/" },
+    ],
   },
   rotterdam: {
     slug: "rotterdam",
@@ -38,11 +82,44 @@ export const cityContentMap: Record<string, CityContent> = {
     highlight: "Festivals, publieksevenementen en bedrijfsfeesten in Amersfoort en omgeving.",
     localProof: "Op een kwartier van onze basis in Utrecht.",
     venues: ["De Flint", "de Prodentfabriek"],
+    seoDescription:
+      "Eventfotograaf en videograaf in Amersfoort. Wij legden onder andere Koningsdag, Bevrijdingsdag en Dias Latinos op het Hof vast. Album binnen 24 uur.",
+    work: {
+      intro: "Koningsdag, Bevrijdingsdag en Dias Latinos op het Hof, midden in de binnenstad van Amersfoort.",
+      photos: [
+        "festivals/Koningsdag-Hof---Second-Shot-Media-20250425-3.jpg",
+        "festivals/Koningsdag-Hof---Second-Shot-Media-20250426-22.jpg",
+        "festivals/Hof-bevrijdingsdag-2026---Second-Shot-Media-16.jpg",
+        "festivals/Hof-bevrijdingsdag---Second-Shot-Media-20250505-79.jpg",
+        "festivals/Hof-Dias-Latinos---Second-Shot-Media-20250704-45.jpg",
+        "festivals/Hof-Dias-Latinos---Second-Shot-Media-20250704-55.jpg",
+      ],
+    },
+    faqs: [
+      {
+        question: "Welke events legden jullie vast in Amersfoort?",
+        answer: "Onder andere Koningsdag, Bevrijdingsdag en Dias Latinos op het Hof.",
+      },
+    ],
+    related: [
+      { label: "Foto en video voor festivals", href: "/festivals/" },
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+    ],
   },
   vlaardingen: {
     slug: "vlaardingen",
     highlight: "Publieksevenementen en Halloween Vlaardingen, in de regio Rotterdam.",
     localProof: "Wij werken al jaren voor evenementen in Vlaardingen, zoals Halloween Vlaardingen.",
+    seoDescription:
+      "Eventfotograaf en videograaf in Vlaardingen, onder andere voor Halloween Vlaardingen. Foto, aftermovies en FPV-drone voor uw event.",
+    work: {
+      intro: "De aftermovies die wij maakten van Halloween Vlaardingen.",
+      videoIds: ["TJSVyBQ2myU", "YEwFVZvs5fg"],
+    },
+    related: [
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "Content voor pretparken en seizoensevents", href: "/pretparken/" },
+    ],
   },
   nijmegen: {
     slug: "nijmegen",

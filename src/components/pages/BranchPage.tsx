@@ -5,25 +5,29 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { EventDay } from "@/components/sections/EventDay";
 import { ClientLogoGrid } from "@/components/seo/ClientLogoGrid";
 import { FaqSection } from "@/components/seo/FaqSection";
+import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
 import { TestimonialsSection } from "@/components/seo/TestimonialsSection";
 import type { BranchConfig } from "@/lib/branches";
-import { getGalleryImagesForBranch } from "@/lib/gallery";
+import { getGalleryImagesByPath, getGalleryImagesForBranch } from "@/lib/gallery";
 import { eventDay } from "@/lib/page-content";
-import { getYoutubeVideosForBranch } from "@/lib/portfolio";
+import { getVideosByIds, getYoutubeVideosForBranch } from "@/lib/portfolio";
 import { getLeisureReels } from "@/lib/reels";
+import type { ServicePageConfig } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
 type BranchPageProps = {
-  branch: BranchConfig;
+  branch: BranchConfig | ServicePageConfig;
 };
 
 // Event type page: what you get, recent work, how the day runs, questions.
 export async function BranchPage({ branch }: BranchPageProps) {
-  const galleryImages = await getGalleryImagesForBranch(branch.slug);
+  // Service pages pick their own photos and videos; event types show everything tagged with their slug.
+  const galleryImages =
+    "photos" in branch ? await getGalleryImagesByPath(branch.photos) : await getGalleryImagesForBranch(branch.slug);
   // Show every photo; pick the column count that leaves no half-empty last row where possible.
   const columns = galleryImages.length % 3 === 0 ? 3 : galleryImages.length % 2 === 0 ? 2 : 3;
-  const videos = getYoutubeVideosForBranch(branch.slug);
+  const videos = "videoIds" in branch ? getVideosByIds(branch.videoIds) : getYoutubeVideosForBranch(branch.slug);
   const reels = branch.showReels ? await getLeisureReels() : [];
   const timeline = branch.process ?? { title: "Zo verloopt de dag", steps: eventDay };
   const breadcrumbs = [
@@ -144,7 +148,8 @@ export async function BranchPage({ branch }: BranchPageProps) {
         <EventDay steps={timeline.steps} />
       </section>
 
-      <div className="container max-w-screen-2xl pb-20 md:pb-28">
+      <div className="container max-w-screen-2xl space-y-20 pb-20 md:pb-28">
+        {branch.related && <RelatedLinks links={branch.related} />}
         <FaqSection items={branch.faqs} />
       </div>
 

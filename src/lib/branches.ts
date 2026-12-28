@@ -1,5 +1,5 @@
 import type { DayStep } from "@/lib/page-content";
-import type { BranchLogo, BranchTestimonial, FaqItem } from "@/lib/types";
+import type { BranchLogo, BranchTestimonial, FaqItem, RelatedLink } from "@/lib/types";
 
 // Categories: marketing copy, SEO and page images.
 // Portfolio media (video's, foto-albums) staat in content/portfolio.json.
@@ -30,17 +30,24 @@ export type BranchConfig = {
   showReels?: boolean;
   logos?: BranchLogo[];
   testimonials?: BranchTestimonial[];
+  /** Links to related pages, shown above the questions. */
+  related?: RelatedLink[];
 };
 
 export const branches: BranchConfig[] = [
   {
     slug: "zakelijke-evenementen",
+    related: [
+      { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
+    ],
     href: "/zakelijke-evenementen/",
     title: "Zakelijke events en bedrijfsfeesten",
     navLabel: "Zakelijk",
     seoTitle: "Fotograaf voor zakelijke events en bedrijfsfeesten",
     seoDescription:
-      "Foto en video voor beurzen, congressen, personeelsfeesten en jubilea. Sprekers, netwerkmomenten en de volle dansvloer. Eerste selectie dezelfde dag, album binnen 24 uur.",
+      "Foto en video voor beurzen, congressen, personeelsfeesten en jubilea, van sprekers tot dansvloer. Eerste selectie dezelfde dag, album binnen 24 uur.",
     summary:
       "Beurzen, congressen, personeelsfeesten en jubilea. Van de sprekers overdag tot de volle dansvloer 's avonds.",
     heroTitle: "Foto en video voor zakelijke events en bedrijfsfeesten",
@@ -96,12 +103,17 @@ export const branches: BranchConfig[] = [
   },
   {
     slug: "fpv-drone",
+    related: [
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "Content voor pretparken", href: "/pretparken/" },
+      { label: "Foto en video voor festivals", href: "/festivals/" },
+    ],
     href: "/fpv-drone/",
     title: "FPV-drone",
     navLabel: "FPV-drone",
-    seoTitle: "FPV-drone voor events, pretparken en locaties",
+    seoTitle: "FPV-dronevideo laten maken voor events en locaties",
     seoDescription:
-      "FPV-dronevideo voor events, festivals, pretparken en bedrijfslocaties. Vloeiende vluchten door hallen, over terreinen en door attracties, in één shot.",
+      "FPV-dronevideo laten maken van uw event, pretpark of locatie? Vloeiende vluchten in één shot, binnen en buiten, door een piloot met vliegbewijs A1, A2 en A3.",
     summary: "Vloeiende vluchten door uw locatie, over het terrein of door een attractie, in één shot.",
     heroTitle: "FPV-dronevideo die blijft hangen",
     heroSubtitle:
@@ -176,6 +188,11 @@ export const branches: BranchConfig[] = [
   },
   {
     slug: "festivals",
+    related: [
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "FPV-dronevideo", href: "/fpv-drone/" },
+      { label: "Eventfotograaf in Amersfoort", href: "/evenementen-fotograaf-videograaf-amersfoort/" },
+    ],
     href: "/festivals/",
     title: "Festivals en publieksevenementen",
     navLabel: "Festivals",
@@ -227,6 +244,11 @@ export const branches: BranchConfig[] = [
   },
   {
     slug: "pretparken",
+    related: [
+      { label: "FPV-dronevideo", href: "/fpv-drone/" },
+      { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
+      { label: "Eventfotograaf in Vlaardingen", href: "/evenementen-fotograaf-videograaf-vlaardingen/" },
+    ],
     href: "/pretparken/",
     title: "Pretparken en dagjes uit",
     navLabel: "Pretparken",

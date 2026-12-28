@@ -15,7 +15,7 @@ import { getGalleryImagesForBranch } from "@/lib/gallery";
 import { getFeaturedYoutubeVideos } from "@/lib/portfolio";
 
 export const metadata = buildPageMetadata({
-  title: "Second Shot Media | Eventfotograaf en videograaf in Utrecht",
+  title: "Eventfotograaf en videograaf uit Utrecht | Second Shot Media",
   description:
     "Foto en video voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Eerste selectie dezelfde dag, album binnen 24 uur. Utrecht en heel Nederland.",
   path: "/",
@@ -43,7 +43,7 @@ export default async function Home() {
       <Hero
         size="home"
         title={"Foto en video van uw event.\nNog dezelfde dag opgeleverd."}
-        subtitle="Second Shot Media maakt foto en video voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Gevestigd in Utrecht, actief in heel Nederland."
+        subtitle="Second Shot Media is eventfotograaf en videograaf voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Gevestigd in Utrecht, actief in heel Nederland."
         image="/gallery/zakelijk/Cybersec---Second-Shot-Media-7.jpg"
         imageAlt="Spreker op het podium van een beurs voor een vol publiek"
         secondary={{ label: "Bekijk ons werk", href: "#events" }}
@@ -115,7 +115,10 @@ export default async function Home() {
                 Video
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground md:col-span-5 md:col-start-8">
-                Aftermovies, recaps en highlights, liggend en verticaal. Desgewenst met FPV-dronebeelden.
+                Aftermovies, recaps en highlights, liggend en verticaal. Desgewenst met FPV-dronebeelden.{" "}
+                <Link href="/aftermovie-laten-maken/" className="text-foreground underline underline-offset-4">
+                  Meer over een aftermovie laten maken
+                </Link>
               </p>
             </div>
             <VideoGrid videos={featuredVideos} />

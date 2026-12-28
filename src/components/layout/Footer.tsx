@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { branches } from "@/lib/branches";
+import { servicePages } from "@/lib/services";
 import { BTW_ID, CONTACT_EMAIL, CONTACT_INSTAGRAM, CONTACT_LINKEDIN, KVK, OFFERTE_MAILTO } from "@/lib/site";
 
 export function Footer() {
@@ -24,7 +25,7 @@ export function Footer() {
           <div className="md:col-span-3 space-y-4">
             <h2 className="font-semibold">Events</h2>
             <ul className="space-y-2 text-ink-muted">
-              {branches.map((branch) => (
+              {[...branches, ...servicePages].map((branch) => (
                 <li key={branch.slug}>
                   <Link href={branch.href} className="hover:text-ink-foreground">
                     {branch.title}
@@ -50,6 +51,11 @@ export function Footer() {
               <li>
                 <Link href="/werkgebied/" className="hover:text-ink-foreground">
                   Werkgebied
+                </Link>
+              </li>
+              <li>
+                <Link href="/evenementen-fotograaf-videograaf-utrecht/" className="hover:text-ink-foreground">
+                  Eventfotograaf Utrecht
                 </Link>
               </li>
               <li>

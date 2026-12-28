@@ -4,6 +4,12 @@ export type FaqItem = {
   answer: string;
 };
 
+/** Internal link to a related page. */
+export type RelatedLink = {
+  label: string;
+  href: string;
+};
+
 export type BreadcrumbItem = {
   name: string;
   href: string;

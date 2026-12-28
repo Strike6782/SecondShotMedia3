@@ -42,7 +42,7 @@ npx vercel --prod                # production deploy
 - [ ] `/over-en-contact/` — contactformulier verstuurt (Resend), mailto-link en contactgegevens zichtbaar
 - [ ] `/sitemap.xml` en `/robots.txt` bereikbaar
 - [ ] Oude URL's redirecten (zie `next.config.ts`)
-- [ ] `https://secondshotmedia.nl/` canonical en OG-tags correct
+- [ ] `https://www.secondshotmedia.nl/` canonical en OG-tags correct
 
 ## Gallery / reels bijwerken
 

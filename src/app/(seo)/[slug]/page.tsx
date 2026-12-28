@@ -1,4 +1,5 @@
 import { CityLandingPage } from "@/components/seo/CityLandingPage";
+import { getCityContent } from "@/lib/cities-content";
 import { getCities, getCityPath, getCityRoutePrefix } from "@/lib/cities";
 import { buildPageMetadata } from "@/lib/metadata-helpers";
 import type { Metadata } from "next";
@@ -9,6 +10,9 @@ type PageProps = {
 };
 
 const prefix = `${getCityRoutePrefix()}-`;
+
+// Only the cities from steden.txt exist; anything else is a plain 404.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return getCities().map((city) => ({
@@ -27,10 +31,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cities = getCities();
   const city = cities.find((c) => c.slug === citySlug);
   const cityName = city?.name ?? citySlug ?? slug;
+  const content = citySlug ? getCityContent(citySlug) : undefined;
 
   return buildPageMetadata({
-    title: `Eventfotograaf en videograaf in ${cityName}`,
-    description: `Eventfotograaf en videograaf in ${cityName} voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Album binnen 24 uur.`,
+    title: content?.seoTitle ?? `Eventfotograaf en videograaf in ${cityName}`,
+    description:
+      content?.seoDescription ??
+      `Eventfotograaf en videograaf in ${cityName} voor zakelijke events, bedrijfsfeesten, festivals en pretparken. Album binnen 24 uur.`,
     path: getCityPath(citySlug ?? slug),
   });
 }

@@ -88,3 +88,15 @@ export async function getGalleryImagesForBranch(branchSlug: string): Promise<Ima
   const albums = await Promise.all(getGalleriesForBranch(branchSlug).map(getGalleryImages));
   return albums.flat();
 }
+
+/** Specific photos as "folder/file.jpg", in the given order. */
+export async function getGalleryImagesByPath(paths: string[]): Promise<ImageFile[]> {
+  const folders = [...new Set(paths.map((p) => p.split("/")[0]))];
+  const images = (await Promise.all(folders.map((folder) => getImagesFromDirectory(folder)))).flat();
+  const bySrc = new Map(images.map((img) => [img.src, img]));
+  return paths.map((p) => {
+    const img = bySrc.get(`/gallery/${p}`);
+    if (!img) throw new Error(`Foto ontbreekt: public/gallery/${p}`);
+    return img;
+  });
+}

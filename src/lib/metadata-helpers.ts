@@ -18,11 +18,13 @@ export function buildPageMetadata({
   absoluteTitle?: boolean;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  // Search results cut titles at about 60 characters: long titles go without the brand name.
+  const withoutSuffix = absoluteTitle || `${title} | ${SITE_NAME}`.length > 65;
+  const fullTitle = withoutSuffix ? title : `${title} | ${SITE_NAME}`;
   const imageUrl = `${SITE_URL}${image}`;
 
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: withoutSuffix ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {

@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Gallery } from "@/components/gallery/Gallery";
+import { VideoGrid } from "@/components/gallery/VideoGrid";
 import { Hero } from "@/components/layout/Hero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { EventDay } from "@/components/sections/EventDay";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { PageStructuredData } from "@/components/seo/PageStructuredData";
+import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { branches } from "@/lib/branches";
 import { getCityContent } from "@/lib/cities-content";
 import { getCityPath } from "@/lib/cities";
+import { getGalleryImagesByPath } from "@/lib/gallery";
 import { eventDay, getCityDefinition, getCityFaqs } from "@/lib/page-content";
+import { getVideosByIds } from "@/lib/portfolio";
 
 type CityLandingPageProps = {
   cityName: string;
@@ -17,8 +22,11 @@ type CityLandingPageProps = {
 
 // Shared template for city SEO landing pages with local proof content.
 export async function CityLandingPage({ cityName, citySlug }: CityLandingPageProps) {
-  const faqs = getCityFaqs(cityName);
   const localContent = getCityContent(citySlug);
+  const faqs = [...(localContent?.faqs ?? []), ...getCityFaqs(cityName)];
+  const work = localContent?.work;
+  const photos = await getGalleryImagesByPath(work?.photos ?? []);
+  const videos = getVideosByIds(work?.videoIds ?? []);
   const path = getCityPath(citySlug);
 
   const breadcrumbs = [
@@ -52,6 +60,19 @@ export async function CityLandingPage({ cityName, citySlug }: CityLandingPagePro
           </p>
         </div>
 
+        {work && (
+          <div className="mt-16">
+            <h2 className="display text-5xl sm:text-6xl">Ons werk in {cityName}</h2>
+            <p className="mb-10 mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{work.intro}</p>
+            {photos.length > 0 && <Gallery images={photos} layout="grid" className="lg:grid-cols-3" />}
+            {videos.length > 0 && (
+              <div className={photos.length > 0 ? "mt-12" : undefined}>
+                <VideoGrid videos={videos} />
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {branches.map((branch) => (
             <Link key={branch.slug} href={branch.href} prefetch={false} className="group block">
@@ -79,7 +100,8 @@ export async function CityLandingPage({ cityName, citySlug }: CityLandingPagePro
         </div>
       </section>
 
-      <div className="container max-w-screen-2xl py-20 md:py-28 space-y-10">
+      <div className="container max-w-screen-2xl py-20 md:py-28 space-y-20">
+        {localContent?.related && <RelatedLinks links={localContent.related} />}
         <FaqSection items={faqs} />
         <p className="text-muted-foreground">
           <Link href="/werkgebied/" className="underline underline-offset-4">

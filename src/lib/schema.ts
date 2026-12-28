@@ -1,6 +1,7 @@
 import type { BranchConfig } from "@/lib/branches";
 import { branches } from "@/lib/branches";
 import { getCities } from "@/lib/cities";
+import { servicePages } from "@/lib/services";
 import type { BreadcrumbItem, FaqItem } from "@/lib/types";
 import {
   AGENCY_DEFINITION,
@@ -95,13 +96,13 @@ export function buildGlobalSchemaGraph() {
           "@type": "OfferCatalog",
           "@id": SERVICES_ID,
           name: "Diensten Second Shot Media",
-          itemListElement: branches.map((branch) => ({
+          itemListElement: [...branches, ...servicePages].map((branch) => ({
             "@type": "Offer",
             itemOffered: { "@id": `${SITE_URL}${branch.href}#service` },
           })),
         },
       },
-      ...branches.map(serviceNode),
+      ...[...branches, ...servicePages].map(serviceNode),
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,

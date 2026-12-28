@@ -106,6 +106,16 @@ export function getYoutubeVideosForBranch(branchSlug: string): BranchVideo[] {
     .map(({ video }) => toBranchVideo(video));
 }
 
+/** Returns specific videos by id, in the given order. */
+export function getVideosByIds(ids: string[]): BranchVideo[] {
+  const byId = new Map(getPortfolio().youtubeVideos.map((video) => [video.id, video]));
+  return ids.map((id) => {
+    const video = byId.get(id);
+    if (!video) throw new Error(`Video ${id} staat niet in content/portfolio.json`);
+    return toBranchVideo(video);
+  });
+}
+
 /** Returns curated YouTube/Vimeo videos for the homepage. */
 export function getFeaturedYoutubeVideos(): BranchVideo[] {
   return getPortfolio()

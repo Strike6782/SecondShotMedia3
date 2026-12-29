@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Proves to OpenAI that we own this site (Second Shot Media profile in ChatGPT Business Hub).
+  other: {
+    "business-profile-verification": "3MTH0yayc_S_LkGvVAFcc9zcTHUm6Kdwvxp-KT38ZMk",
+  },
 };
 
 export default function RootLayout({

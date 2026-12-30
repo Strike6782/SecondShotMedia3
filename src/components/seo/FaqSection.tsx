@@ -1,14 +1,16 @@
 import { Plus } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 import type { FaqItem } from "@/lib/types";
+import { ui } from "@/lib/ui";
 
 // FAQ as native disclosure widgets: collapsible, keyboard accessible, and the answers stay in the HTML for SEO.
-export function FaqSection({ items, title = "Veelgestelde vragen" }: { items: FaqItem[]; title?: string }) {
+export function FaqSection({ locale, items }: { locale: Locale; items: FaqItem[] }) {
   if (items.length === 0) return null;
 
   return (
     <section className="grid gap-8 md:grid-cols-12" aria-labelledby="faq-heading">
       <h2 id="faq-heading" className="display text-4xl sm:text-5xl md:col-span-4">
-        {title}
+        {ui[locale].faqTitle}
       </h2>
       <div className="divide-y divide-border border-y border-border md:col-span-8">
         {items.map((item) => (

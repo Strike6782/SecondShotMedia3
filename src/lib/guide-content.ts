@@ -2,6 +2,7 @@ import type { ContentSection, FaqItem } from "@/lib/types";
 
 // Practical guide for organisers: how to choose and brief an event photographer or videographer.
 // Based on how Second Shot Media works. No prices here: every quote is made to measure.
+// The English text is in src/lib/en/guide-content.ts: change both when you change a text here.
 export const guide: { sections: ContentSection[]; checklist: string[]; faqs: FaqItem[] } = {
   sections: [
     {

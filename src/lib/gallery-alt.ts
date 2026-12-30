@@ -1,17 +1,18 @@
 import path from "path";
 
+import type { Locale } from "@/lib/i18n";
 import { getAlbumContextMap, getPhotoAltOverrides } from "@/lib/portfolio";
 
 /**
  * Builds a descriptive alt text from filename, album folder, and optional overrides.
  */
-export function buildGalleryAlt(fileName: string, directory: string): string {
-  const altOverrides = getPhotoAltOverrides();
+export function buildGalleryAlt(fileName: string, directory: string, locale: Locale): string {
+  const altOverrides = getPhotoAltOverrides(locale);
   if (altOverrides[fileName]) {
     return altOverrides[fileName];
   }
 
-  const albumContext = getAlbumContextMap();
+  const albumContext = getAlbumContextMap(locale);
   const nameWithoutExt = path.parse(fileName).name;
   const cleaned = nameWithoutExt
     .replace(/---Second-Shot-Media/gi, "")
@@ -23,7 +24,7 @@ export function buildGalleryAlt(fileName: string, directory: string): string {
     .replace(/\s+/g, " ")
     .trim();
 
-  const context = albumContext[directory] ?? "Fotografie";
+  const context = albumContext[directory] ?? (locale === "en" ? "Photography" : "Fotografie");
   const descriptive = cleaned
     .split(" ")
     .filter((word) => word.length > 1)

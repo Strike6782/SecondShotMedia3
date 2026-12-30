@@ -1,8 +1,11 @@
+import { cityTexts } from "@/lib/en/cities-content";
+import { localizePath, type Locale } from "@/lib/i18n";
 import type { ContentSection, FaqItem, RelatedLink } from "@/lib/types";
 
 // City-specific content for SEO landing pages (local proof and unique copy).
 // Only list work that was really made in that city: a page with own photos and video is worth far more
 // than the same text with another city name.
+// The English texts are in src/lib/en/cities-content.ts: change both when you change a text here.
 export type CityContent = {
   slug: string;
   highlight: string;
@@ -20,7 +23,10 @@ export type CityContent = {
   related?: RelatedLink[];
 };
 
-export const cityContentMap: Record<string, CityContent> = {
+/** The parts of a city page that are written per language; photos and videos are shared. */
+export type CityText = Omit<CityContent, "slug" | "work"> & { workIntro?: string };
+
+const cityContentMap: Record<string, CityContent> = {
   utrecht: {
     slug: "utrecht",
     highlight: "Onze thuisbasis. Beurzen in de Jaarbeurs, congressen en bedrijfsfeesten in de stad.",
@@ -220,6 +226,17 @@ export const cityContentMap: Record<string, CityContent> = {
   },
 };
 
-export function getCityContent(slug: string): CityContent | undefined {
-  return cityContentMap[slug];
+export function getCityContent(slug: string, locale: Locale): CityContent | undefined {
+  const content = cityContentMap[slug];
+  if (!content || locale === "nl") return content;
+
+  const text = cityTexts[slug];
+  if (!text) throw new Error(`Engelse tekst ontbreekt voor ${slug} (src/lib/en/cities-content.ts)`);
+  const { workIntro, related, ...rest } = text;
+  return {
+    slug,
+    ...rest,
+    work: content.work && workIntro ? { ...content.work, intro: workIntro } : undefined,
+    related: related?.map((link) => ({ ...link, href: localizePath(link.href, "en") })),
+  };
 }

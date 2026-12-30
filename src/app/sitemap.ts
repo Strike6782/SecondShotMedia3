@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { branches } from "@/lib/branches";
+import { getBranches } from "@/lib/branches";
 import { getCities, getCityPath } from "@/lib/cities";
 import { getCityContent } from "@/lib/cities-content";
 import { getGalleryImagesForBranch } from "@/lib/gallery";
-import { servicePages } from "@/lib/services";
+import { localizePath } from "@/lib/i18n";
+import { languageAlternates } from "@/lib/metadata-helpers";
+import { getServicePages } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 import { WOTS_PHOTOS } from "@/lib/work";
 
-// Date of the last real content change per page. Google ignores these dates when they change with every
+// Date of the last real content change per page (Dutch path). Google ignores these dates when they change with every
 // deploy, so only update one when the page itself changed.
 const PAGES: Record<string, string> = {
   "/": "2026-12-29",
@@ -31,32 +33,45 @@ const PAGES: Record<string, string> = {
 
 const CITIES_UPDATED = "2026-12-28";
 
+// The English pages went online on this date. Raise it when English texts change.
+const ENGLISH_UPDATED = "2026-12-30";
+
 const imageUrl = (src: string) => encodeURI(`${SITE_URL}${src}`);
 
-// Pages with their photos, so image search finds the portfolio too.
+type Page = { path: string; lastModified: string; images: string[] };
+
+// Pages with their photos, so image search finds the portfolio too. Every page is listed in Dutch and in
+// English, and each entry names both versions (hreflang).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const images: Record<string, string[]> = {
     "/werk/wots-2026-jaarbeurs-utrecht/": WOTS_PHOTOS.map((photo) => `/gallery/${photo}`),
   };
-  for (const branch of branches) {
-    const photos = await getGalleryImagesForBranch(branch.slug);
+  for (const branch of getBranches("nl")) {
+    const photos = await getGalleryImagesForBranch(branch.slug, "nl");
     images[branch.href] = [branch.heroImage, ...photos.map((photo) => photo.src)];
   }
-  for (const service of servicePages) {
+  for (const service of getServicePages("nl")) {
     images[service.href] = [service.heroImage, ...service.photos.map((photo) => `/gallery/${photo}`)];
   }
 
-  const pages = Object.entries(PAGES).map(([path, lastModified]) => ({
-    url: `${SITE_URL}${path}`,
+  const pages: Page[] = Object.entries(PAGES).map(([path, lastModified]) => ({
+    path,
     lastModified,
     images: [...new Set(images[path] ?? [])].sort().map(imageUrl),
   }));
 
-  const cities = getCities().map((city) => ({
-    url: `${SITE_URL}${getCityPath(city.slug)}`,
+  const cities: Page[] = getCities().map((city) => ({
+    path: getCityPath(city.slug),
     lastModified: CITIES_UPDATED,
-    images: (getCityContent(city.slug)?.work?.photos ?? []).map((photo) => imageUrl(`/gallery/${photo}`)),
+    images: (getCityContent(city.slug, "nl")?.work?.photos ?? []).map((photo) => imageUrl(`/gallery/${photo}`)),
   }));
 
-  return [...pages, ...cities];
+  return (["nl", "en"] as const).flatMap((locale) =>
+    [...pages, ...cities].map(({ path, lastModified, images }) => ({
+      url: `${SITE_URL}${localizePath(path, locale)}`,
+      lastModified: locale === "en" ? ENGLISH_UPDATED : lastModified,
+      images,
+      alternates: { languages: languageAlternates(path) },
+    }))
+  );
 }

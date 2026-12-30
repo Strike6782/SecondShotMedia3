@@ -1,7 +1,10 @@
+import { branchTexts } from "@/lib/en/branches";
+import { localizePath, type Locale } from "@/lib/i18n";
 import type { DayStep } from "@/lib/page-content";
 import type { BranchLogo, BranchTestimonial, ContentSection, FaqItem, RelatedLink } from "@/lib/types";
 
-// Categories: marketing copy, SEO and page images.
+// Categories: marketing copy, SEO and page images, in Dutch. The English texts are in src/lib/en/branches.ts:
+// change both when you change a text here.
 // Portfolio media (video's, foto-albums) staat in content/portfolio.json.
 //
 // Testimonials: voeg per categorie echte quotes toe zodra een klant toestemming geeft, bijvoorbeeld:
@@ -38,7 +41,40 @@ export type BranchConfig = {
   related?: RelatedLink[];
 };
 
-export const branches: BranchConfig[] = [
+/** The parts of a page that are written per language; photos, videos and logos are shared. */
+export type BranchText = Pick<
+  BranchConfig,
+  | "title"
+  | "navLabel"
+  | "seoTitle"
+  | "seoDescription"
+  | "summary"
+  | "heroTitle"
+  | "heroSubtitle"
+  | "heroImageAlt"
+  | "introTitle"
+  | "introParagraphs"
+  | "deliverables"
+  | "faqs"
+> &
+  Partial<Pick<BranchConfig, "sections" | "process" | "testimonials" | "related">>;
+
+/** Puts the English texts on a Dutch page config. Optional parts without English text are left out. */
+export function toEnglish<T extends BranchConfig>(page: T, texts: Record<string, BranchText>): T {
+  const text = texts[page.slug];
+  if (!text) throw new Error(`Engelse tekst ontbreekt voor ${page.slug} (map src/lib/en)`);
+  return {
+    ...page,
+    sections: undefined,
+    process: undefined,
+    testimonials: undefined,
+    ...text,
+    href: localizePath(page.href, "en"),
+    related: text.related?.map((link) => ({ ...link, href: localizePath(link.href, "en") })),
+  };
+}
+
+const branches: BranchConfig[] = [
   {
     slug: "zakelijke-evenementen",
     related: [
@@ -371,6 +407,12 @@ export const branches: BranchConfig[] = [
   },
 ];
 
-export function getBranchBySlug(slug: string): BranchConfig | undefined {
-  return branches.find((b) => b.slug === slug);
+const englishBranches = branches.map((branch) => toEnglish(branch, branchTexts));
+
+export function getBranches(locale: Locale): BranchConfig[] {
+  return locale === "en" ? englishBranches : branches;
+}
+
+export function getBranchBySlug(slug: string, locale: Locale): BranchConfig | undefined {
+  return getBranches(locale).find((b) => b.slug === slug);
 }

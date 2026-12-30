@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { RelatedLink } from "@/lib/types";
 
 // Internal links to related pages, so visitors and search engines find the more specific pages.
-export function RelatedLinks({ links, title = "Bekijk ook" }: { links: RelatedLink[]; title?: string }) {
+export function RelatedLinks({ links, title }: { links: RelatedLink[]; title: string }) {
   if (links.length === 0) return null;
 
   return (

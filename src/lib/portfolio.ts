@@ -1,7 +1,18 @@
 import fs from "fs";
 import path from "path";
 
+import type { Locale } from "@/lib/i18n";
 import type { BranchVideo } from "@/lib/types";
+
+import english from "../../content/portfolio.en.json";
+
+/** English titles and photo descriptions. Without one, the Dutch text is shown. */
+const EN = english as {
+  videoTitles: Record<string, string>;
+  reelTitles: Record<string, string>;
+  albumContext: Record<string, string>;
+  photoAltOverrides: Record<string, string>;
+};
 
 /** YouTube or Vimeo video entry in the central portfolio manifest. */
 export type PortfolioYoutubeVideo = {
@@ -86,10 +97,10 @@ export function getPortfolio(): PortfolioData {
 }
 
 /** Maps a portfolio video entry to the shape used by VideoGrid. */
-function toBranchVideo(video: PortfolioYoutubeVideo): BranchVideo {
+function toBranchVideo(video: PortfolioYoutubeVideo, locale: Locale): BranchVideo {
   return {
     id: video.id,
-    title: video.title,
+    title: (locale === "en" && EN.videoTitles[video.title]) || video.title,
     type: video.type,
     note: video.note,
     thumbnail: video.thumbnail,
@@ -98,30 +109,30 @@ function toBranchVideo(video: PortfolioYoutubeVideo): BranchVideo {
 }
 
 /** Returns YouTube/Vimeo videos assigned to a branch page. */
-export function getYoutubeVideosForBranch(branchSlug: string): BranchVideo[] {
+export function getYoutubeVideosForBranch(branchSlug: string, locale: Locale): BranchVideo[] {
   return getPortfolio()
     .youtubeVideos.filter((video) => video.branches.includes(branchSlug))
     .map((video, index) => ({ video, position: video.branchOrder?.[branchSlug] ?? index }))
     .sort((a, b) => a.position - b.position)
-    .map(({ video }) => toBranchVideo(video));
+    .map(({ video }) => toBranchVideo(video, locale));
 }
 
 /** Returns specific videos by id, in the given order. */
-export function getVideosByIds(ids: string[]): BranchVideo[] {
+export function getVideosByIds(ids: string[], locale: Locale): BranchVideo[] {
   const byId = new Map(getPortfolio().youtubeVideos.map((video) => [video.id, video]));
   return ids.map((id) => {
     const video = byId.get(id);
     if (!video) throw new Error(`Video ${id} staat niet in content/portfolio.json`);
-    return toBranchVideo(video);
+    return toBranchVideo(video, locale);
   });
 }
 
 /** Returns curated YouTube/Vimeo videos for the homepage. */
-export function getFeaturedYoutubeVideos(): BranchVideo[] {
+export function getFeaturedYoutubeVideos(locale: Locale): BranchVideo[] {
   return getPortfolio()
     .youtubeVideos.filter((video) => video.featuredOnHomepage && video.id && !video.comingSoon)
     .sort((a, b) => (a.homepageOrder ?? 99) - (b.homepageOrder ?? 99))
-    .map(toBranchVideo);
+    .map((video) => toBranchVideo(video, locale));
 }
 
 /** Returns the photo albums assigned to a branch page. */
@@ -130,15 +141,21 @@ export function getGalleriesForBranch(branchSlug: string): PortfolioGallery[] {
 }
 
 /** Returns manual alt-text overrides for gallery images. */
-export function getPhotoAltOverrides(): Record<string, string> {
-  return getPortfolio().photoAltOverrides ?? {};
+export function getPhotoAltOverrides(locale: Locale): Record<string, string> {
+  return locale === "en" ? EN.photoAltOverrides : getPortfolio().photoAltOverrides ?? {};
 }
 
 /** Returns album-level alt-text context prefixes keyed by gallery folder id. */
-export function getAlbumContextMap(): Record<string, string> {
+export function getAlbumContextMap(locale: Locale): Record<string, string> {
+  if (locale === "en") return EN.albumContext;
   return Object.fromEntries(
     getPortfolio().galleries.map((gallery) => [gallery.id, gallery.albumContext])
   );
+}
+
+/** Returns the title of a reel in the given language. */
+export function getReelTitle(title: string, locale: Locale): string {
+  return (locale === "en" && EN.reelTitles[title]) || title;
 }
 
 /** Returns reel source entries for the optimize script. */

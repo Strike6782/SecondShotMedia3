@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import { Play } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 import type { BranchVideo } from "@/lib/types";
+import { ui } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 interface VideoGridProps {
+  locale: Locale;
   videos: BranchVideo[];
   className?: string;
 }
@@ -23,7 +26,7 @@ function getEmbedUrl(video: BranchVideo, autoplay: boolean) {
 }
 
 // Shows a thumbnail first and loads the player only when someone presses play.
-function VideoEmbed({ video }: { video: BranchVideo }) {
+function VideoEmbed({ locale, video }: { locale: Locale; video: BranchVideo }) {
   const [playing, setPlaying] = useState(video.type === "vimeo");
   // Own thumbnail first, then YouTube's sharpest version, then the standard one.
   const candidates = [
@@ -51,7 +54,7 @@ function VideoEmbed({ video }: { video: BranchVideo }) {
       type="button"
       onClick={() => setPlaying(true)}
       className="group absolute inset-0 h-full w-full"
-      aria-label={`Speel video af: ${video.title}`}
+      aria-label={`${ui[locale].playVideo}: ${video.title}`}
     >
       {thumb && (
         // eslint-disable-next-line @next/next/no-img-element -- external or pre-sized thumbnail
@@ -78,22 +81,22 @@ function VideoEmbed({ video }: { video: BranchVideo }) {
 }
 
 // Placeholder for a video that is announced but not online yet.
-function VideoComingSoon({ video }: { video: BranchVideo }) {
+function VideoComingSoon({ locale, video }: { locale: Locale; video: BranchVideo }) {
   return (
     <div
       role="img"
-      aria-label={`${video.title}: video volgt binnenkort`}
+      aria-label={`${video.title}: ${ui[locale].videoSoon.toLowerCase()}`}
       className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-ink-foreground"
     >
       <span className="flex h-16 w-16 items-center justify-center rounded-full border border-current opacity-60">
         <Play className="ml-1 h-7 w-7" />
       </span>
-      <span className="text-sm font-semibold uppercase tracking-wide opacity-80">Video volgt binnenkort</span>
+      <span className="text-sm font-semibold uppercase tracking-wide opacity-80">{ui[locale].videoSoon}</span>
     </div>
   );
 }
 
-export function VideoGrid({ videos, className }: VideoGridProps) {
+export function VideoGrid({ locale, videos, className }: VideoGridProps) {
   if (!videos || videos.length === 0) {
     return null;
   }
@@ -105,7 +108,7 @@ export function VideoGrid({ videos, className }: VideoGridProps) {
         return (
           <figure key={(video.id || video.title) + index} className="space-y-3">
             <div className="relative aspect-video w-full overflow-hidden bg-ink">
-              {video.comingSoon ? <VideoComingSoon video={video} /> : <VideoEmbed video={video} />}
+              {video.comingSoon ? <VideoComingSoon locale={locale} video={video} /> : <VideoEmbed locale={locale} video={video} />}
             </div>
             <figcaption>
               <span className="font-semibold">{video.title}</span>

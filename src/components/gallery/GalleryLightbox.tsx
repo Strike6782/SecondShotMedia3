@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import type { Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export interface LightboxImage {
@@ -14,6 +16,7 @@ export interface LightboxImage {
 }
 
 interface GalleryLightboxProps {
+  locale: Locale;
   images: LightboxImage[];
   selectedIndex: number | null;
   onClose: () => void;
@@ -21,6 +24,7 @@ interface GalleryLightboxProps {
 }
 
 export function GalleryLightbox({
+  locale,
   images,
   selectedIndex,
   onClose,
@@ -82,7 +86,7 @@ export function GalleryLightbox({
             type="button"
             onClick={onClose}
             className="absolute right-4 top-4 z-10 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-black/70"
-            aria-label="Sluiten"
+            aria-label={ui[locale].close}
           >
             <X className="h-6 w-6" />
           </button>
@@ -96,7 +100,7 @@ export function GalleryLightbox({
                 goToPrevious();
               }}
               className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-black/70 md:left-4"
-              aria-label="Vorige foto"
+              aria-label={ui[locale].previousPhoto}
             >
               <ChevronLeft className="h-8 w-8" />
             </button>
@@ -132,7 +136,7 @@ export function GalleryLightbox({
                 goToNext();
               }}
               className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-black/70 md:right-4"
-              aria-label="Volgende foto"
+              aria-label={ui[locale].nextPhoto}
             >
               <ChevronRight className="h-8 w-8" />
             </button>

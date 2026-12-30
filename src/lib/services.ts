@@ -1,19 +1,25 @@
-import type { BranchConfig } from "@/lib/branches";
+import { toEnglish, type BranchConfig } from "@/lib/branches";
+import { serviceTexts } from "@/lib/en/services";
+import type { Locale } from "@/lib/i18n";
 import { TEAM_PHOTO } from "@/lib/site";
 
 // Pages for one specific service people search for. They use the same template as the event types
 // in branches.ts, but pick their own photos and videos and do not appear in the main menu.
+// The English texts are in src/lib/en/services.ts: change both when you change a text here.
 export type ServicePageConfig = BranchConfig & {
   /** Photos as "folder/file.jpg" under public/gallery/. */
   photos: string[];
   /** Video ids from content/portfolio.json, in display order. */
   videoIds: string[];
+  /** Share image under public/. */
+  ogImage: string;
 };
 
-export const servicePages: ServicePageConfig[] = [
+const servicePages: ServicePageConfig[] = [
   {
     slug: "beurs-en-congresfotograaf",
     href: "/beurs-en-congresfotograaf/",
+    ogImage: "/og/zakelijke-evenementen.jpg",
     title: "Beurs- en congresfotografie",
     navLabel: "Beurs en congres",
     seoTitle: "Beursfotograaf in de Jaarbeurs Utrecht en heel Nederland",
@@ -106,6 +112,7 @@ export const servicePages: ServicePageConfig[] = [
   {
     slug: "aftermovie-laten-maken",
     href: "/aftermovie-laten-maken/",
+    ogImage: "/og/festivals.jpg",
     title: "Aftermovies",
     navLabel: "Aftermovie",
     seoTitle: "Aftermovie laten maken van uw event",
@@ -203,6 +210,7 @@ export const servicePages: ServicePageConfig[] = [
   {
     slug: "fotograaf-utrecht",
     href: "/fotograaf-utrecht/",
+    ogImage: "/og/zakelijke-evenementen.jpg",
     title: "Fotograaf in Utrecht",
     navLabel: "Fotograaf Utrecht",
     seoTitle: "Fotograaf in Utrecht voor zakelijke evenementen",
@@ -301,6 +309,7 @@ export const servicePages: ServicePageConfig[] = [
   {
     slug: "videograaf-utrecht",
     href: "/videograaf-utrecht/",
+    ogImage: "/og/zakelijke-evenementen.jpg",
     title: "Videograaf in Utrecht",
     navLabel: "Videograaf Utrecht",
     seoTitle: "Videograaf in Utrecht voor zakelijke evenementen",
@@ -413,6 +422,7 @@ export const servicePages: ServicePageConfig[] = [
   {
     slug: "indoor-leisure-fotograaf-videograaf",
     href: "/indoor-leisure-fotograaf-videograaf/",
+    ogImage: "/og/pretparken.jpg",
     title: "Speelhallen, experience centers en indoor leisure",
     navLabel: "Indoor leisure",
     seoTitle: "Fotograaf en videograaf voor speelhallen en experience centers",
@@ -576,8 +586,14 @@ export const servicePages: ServicePageConfig[] = [
   },
 ];
 
-export function getServicePage(slug: string): ServicePageConfig {
-  const page = servicePages.find((p) => p.slug === slug);
+const englishServicePages = servicePages.map((page) => toEnglish(page, serviceTexts));
+
+export function getServicePages(locale: Locale): ServicePageConfig[] {
+  return locale === "en" ? englishServicePages : servicePages;
+}
+
+export function getServicePage(slug: string, locale: Locale): ServicePageConfig {
+  const page = getServicePages(locale).find((p) => p.slug === slug);
   if (!page) throw new Error(`Onbekende dienstpagina: ${slug}`);
   return page;
 }

@@ -1,6 +1,7 @@
 import type { ContentSection, FaqItem } from "@/lib/types";
 
 // Copy for the homepage, werkwijze, over/contact, werken-bij and city pages.
+// The English texts are in src/lib/en/page-content.ts: change both when you change a text here.
 // Portfolio video's en foto's staan in content/portfolio.json.
 
 /** One step on a timeline (event day, werkwijze, pretparken). */

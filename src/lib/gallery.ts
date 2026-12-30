@@ -4,6 +4,7 @@ import path from "path";
 import sizeOf from "image-size";
 
 import { buildGalleryAlt } from "@/lib/gallery-alt";
+import type { Locale } from "@/lib/i18n";
 import { getGalleriesForBranch, type PortfolioGallery } from "@/lib/portfolio";
 import { shuffleImages } from "@/lib/shuffle";
 
@@ -14,7 +15,11 @@ export interface ImageFile {
   alt: string;
 }
 
-export async function getImagesFromDirectory(directory: string, altContext?: string): Promise<ImageFile[]> {
+export async function getImagesFromDirectory(
+  directory: string,
+  locale: Locale,
+  altContext?: string
+): Promise<ImageFile[]> {
   const galleryDirectory = path.join(process.cwd(), "public", "gallery", directory);
 
   if (!fs.existsSync(galleryDirectory)) {
@@ -59,7 +64,7 @@ export async function getImagesFromDirectory(directory: string, altContext?: str
         console.error(`Error reading image dimensions for ${fileName}:`, err);
       }
 
-      const alt = buildGalleryAlt(fileName, altContext ?? directory);
+      const alt = buildGalleryAlt(fileName, altContext ?? directory, locale);
 
       return {
         src: `/gallery/${directory}/${fileName}`,
@@ -73,9 +78,9 @@ export async function getImagesFromDirectory(directory: string, altContext?: str
 }
 
 /** Loads one album: either a curated selection (in order) or the whole folder, shuffled. */
-export async function getGalleryImages(gallery: PortfolioGallery): Promise<ImageFile[]> {
+export async function getGalleryImages(gallery: PortfolioGallery, locale: Locale): Promise<ImageFile[]> {
   const folder = gallery.folder ?? gallery.id;
-  const images = await getImagesFromDirectory(folder, gallery.id);
+  const images = await getImagesFromDirectory(folder, locale, gallery.id);
   if (!gallery.include?.length) {
     return images;
   }
@@ -84,15 +89,15 @@ export async function getGalleryImages(gallery: PortfolioGallery): Promise<Image
 }
 
 /** All photos for an event type page. */
-export async function getGalleryImagesForBranch(branchSlug: string): Promise<ImageFile[]> {
-  const albums = await Promise.all(getGalleriesForBranch(branchSlug).map(getGalleryImages));
+export async function getGalleryImagesForBranch(branchSlug: string, locale: Locale): Promise<ImageFile[]> {
+  const albums = await Promise.all(getGalleriesForBranch(branchSlug).map((gallery) => getGalleryImages(gallery, locale)));
   return albums.flat();
 }
 
 /** Specific photos as "folder/file.jpg", in the given order. */
-export async function getGalleryImagesByPath(paths: string[]): Promise<ImageFile[]> {
+export async function getGalleryImagesByPath(paths: string[], locale: Locale): Promise<ImageFile[]> {
   const folders = [...new Set(paths.map((p) => p.split("/")[0]))];
-  const images = (await Promise.all(folders.map((folder) => getImagesFromDirectory(folder)))).flat();
+  const images = (await Promise.all(folders.map((folder) => getImagesFromDirectory(folder, locale)))).flat();
   const bySrc = new Map(images.map((img) => [img.src, img]));
   return paths.map((p) => {
     const img = bySrc.get(`/gallery/${p}`);

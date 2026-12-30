@@ -2,9 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { CONTACT_FORM_HREF } from "@/lib/site";
+import { ui } from "@/lib/ui";
 
 interface HeroProps {
+  locale: Locale;
   title: string;
   subtitle: string;
   image?: string;
@@ -20,6 +23,7 @@ interface HeroProps {
 
 // Photo-led hero: the image carries the page, the text sits bottom-left like a caption.
 export function Hero({
+  locale,
   title,
   subtitle,
   image,
@@ -76,7 +80,7 @@ export function Hero({
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               {showCta && (
                 <Button size="lg" asChild>
-                  <Link href={CONTACT_FORM_HREF}>Voorstel aanvragen</Link>
+                  <Link href={localizePath(CONTACT_FORM_HREF, locale)}>{ui[locale].requestProposal}</Link>
                 </Button>
               )}
               {secondary && (

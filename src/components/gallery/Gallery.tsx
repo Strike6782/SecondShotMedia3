@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { GalleryLightbox } from "@/components/gallery/GalleryLightbox";
 
@@ -14,6 +16,7 @@ interface GalleryImageData {
 }
 
 interface GalleryProps {
+  locale: Locale;
   images: GalleryImageData[];
   className?: string;
   layout?: "masonry" | "grid";
@@ -21,12 +24,14 @@ interface GalleryProps {
 }
 
 function GalleryImage({
+  locale,
   image,
   index,
   layout,
   linkTarget,
   onImageClick,
 }: {
+  locale: Locale;
   image: GalleryImageData;
   index: number;
   layout: "masonry" | "grid";
@@ -73,7 +78,7 @@ function GalleryImage({
           type="button"
           onClick={() => onImageClick?.(image.src)}
           className="block h-full w-full cursor-zoom-in text-left"
-          aria-label={`Vergroot ${image.alt}`}
+          aria-label={`${ui[locale].enlarge}: ${image.alt}`}
         >
           {imageWrapper}
         </button>
@@ -84,7 +89,7 @@ function GalleryImage({
   );
 }
 
-export function Gallery({ images, className, layout = "masonry", linkTarget }: GalleryProps) {
+export function Gallery({ locale, images, className, layout = "masonry", linkTarget }: GalleryProps) {
   const [selectedSrc, setSelectedSrc] = useState<string | null>(null);
 
   // Use server-provided order so thumbnails and lightbox always refer to the same image.
@@ -99,7 +104,7 @@ export function Gallery({ images, className, layout = "masonry", linkTarget }: G
   if (!displayImages || displayImages.length === 0) {
     return (
       <div className="flex h-40 w-full items-center justify-center rounded-lg border border-dashed text-muted-foreground">
-        <p>Geen afbeeldingen gevonden in deze galerij.</p>
+        <p>{ui[locale].galleryEmpty}</p>
       </div>
     );
   }
@@ -113,6 +118,7 @@ export function Gallery({ images, className, layout = "masonry", linkTarget }: G
         {displayImages.map((image, index) => (
           <GalleryImage
             key={image.src}
+            locale={locale}
             image={image}
             index={index}
             layout={layout}
@@ -124,6 +130,7 @@ export function Gallery({ images, className, layout = "masonry", linkTarget }: G
 
       {!linkTarget && (
         <GalleryLightbox
+          locale={locale}
           images={displayImages}
           selectedIndex={selectedIndex}
           onClose={() => setSelectedSrc(null)}

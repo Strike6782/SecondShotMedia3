@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
     imageSizes: [256, 384],
   },
   trailingSlash: true,
+  experimental: {
+    // Dutch and English each have their own root layout, so the 404 page needs its own file.
+    globalNotFound: true,
+  },
   async redirects() {
     // Old URLs point to the closest current category.
     return [

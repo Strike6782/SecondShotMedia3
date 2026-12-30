@@ -39,3 +39,13 @@ Zie [DEPLOYMENT.md](./DEPLOYMENT.md) voor DNS, CLI en checklist.
 - `src/lib/cities.ts` + `steden.txt` — SEO stadspagina's
 - `public/gallery/` — geoptimaliseerde portfolio-afbeeldingen
 - `gallery-incoming/` — staging voor nieuwe foto's (niet op Vercel)
+
+## Twee talen
+
+Nederlands staat op de hoofdadressen, Engels onder `/en/` met eigen Engelse adressen. Elke pagina heeft beide versies.
+
+- `src/lib/i18n.ts` koppelt elk Nederlands adres aan het Engelse. In de code gebruik je altijd het Nederlandse adres; `localizePath()` maakt er het juiste van.
+- Langere teksten: Nederlands in `src/lib/*.ts`, Engels in `src/lib/en/*.ts`.
+- Teksten van losse pagina's: in `src/components/pages/*.tsx`, beide talen onder elkaar.
+- Titels van video's en beschrijvingen van foto's: `content/portfolio.json` en `content/portfolio.en.json`. Ontbreekt een Engelse titel, dan verschijnt de Nederlandse.
+- Pas je een Nederlandse tekst aan, pas dan ook de Engelse aan. Een nieuwe pagina zonder Engels adres of Engelse tekst laat de build stoppen.

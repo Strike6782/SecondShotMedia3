@@ -1,10 +1,11 @@
-import type { BranchConfig } from "@/lib/branches";
-import { branches } from "@/lib/branches";
+import { getBranches, type BranchConfig } from "@/lib/branches";
 import { getCities } from "@/lib/cities";
-import { servicePages } from "@/lib/services";
+import { LANGUAGE_TAG, localizeCityName, localizePath, type Locale } from "@/lib/i18n";
+import { getServicePages } from "@/lib/services";
 import type { BreadcrumbItem, FaqItem } from "@/lib/types";
 import {
   AGENCY_DEFINITION,
+  AGENCY_DEFINITION_EN,
   BTW_ID,
   BUSINESS_CITY,
   BUSINESS_COUNTRY,
@@ -18,6 +19,7 @@ import {
   SITE_LOGO,
   SITE_NAME,
   SITE_TAGLINE,
+  SITE_TAGLINE_EN,
   SITE_URL,
 } from "@/lib/site";
 
@@ -26,40 +28,89 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PERSON_ID = `${SITE_URL}/#ivan-balkenende`;
 export const SERVICES_ID = `${SITE_URL}/#services`;
 
-const KNOWS_ABOUT = [
-  "Eventfotografie",
-  "Eventvideografie",
-  "Beursfotografie",
-  "Congresfotografie",
-  "Bedrijfsfeesten",
-  "Festivalfotografie",
-  "Aftermovies",
-  "FPV-drone",
-  "Social media content",
-  "Pretparken",
-  "Indoor speelhallen",
-  "Experience centers",
-  "Leisurefotografie",
-];
+const KNOWS_ABOUT: Record<Locale, string[]> = {
+  nl: [
+    "Eventfotografie",
+    "Eventvideografie",
+    "Beursfotografie",
+    "Congresfotografie",
+    "Bedrijfsfeesten",
+    "Festivalfotografie",
+    "Aftermovies",
+    "FPV-drone",
+    "Social media content",
+    "Pretparken",
+    "Indoor speelhallen",
+    "Experience centers",
+    "Leisurefotografie",
+  ],
+  en: [
+    "Event photography",
+    "Event videography",
+    "Trade show photography",
+    "Conference photography",
+    "Corporate events",
+    "Festival photography",
+    "Aftermovies",
+    "FPV drone",
+    "Social media content",
+    "Theme parks",
+    "Indoor play centres",
+    "Experience centres",
+    "Leisure photography",
+  ],
+};
 
-function serviceNode(branch: BranchConfig) {
+const text = {
+  nl: {
+    serviceType: "Fotografie en videografie",
+    country: "Nederland",
+    province: "Provincie Utrecht",
+    catalog: "Diensten Second Shot Media",
+    definition: AGENCY_DEFINITION,
+    tagline: SITE_TAGLINE,
+    jobTitle: "Oprichter, fotograaf en videograaf",
+    credential: "EU-dronevliegbewijs",
+    person:
+      "Oprichter van Second Shot Media. Fotograaf en videograaf met ervaring op meer dan 220 events, van stadsfeesten tot internationale events met 50.000 bezoekers.",
+  },
+  en: {
+    serviceType: "Photography and videography",
+    country: "Netherlands",
+    province: "Province of Utrecht",
+    catalog: "Second Shot Media services",
+    definition: AGENCY_DEFINITION_EN,
+    tagline: SITE_TAGLINE_EN,
+    jobTitle: "Founder, photographer and videographer",
+    credential: "EU drone certificate",
+    person:
+      "Founder of Second Shot Media. Photographer and videographer with experience at more than 220 events, from city festivals to international events with 50,000 visitors.",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+
+function serviceNode(branch: BranchConfig, locale: Locale) {
   return {
     "@type": "Service",
     "@id": `${SITE_URL}${branch.href}#service`,
     name: branch.title,
     alternateName: branch.seoTitle,
     description: branch.seoDescription,
-    serviceType: "Fotografie en videografie",
+    serviceType: text[locale].serviceType,
     url: `${SITE_URL}${branch.href}`,
     image: `${SITE_URL}${branch.heroImage}`,
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "Country", name: "Nederland" },
+    areaServed: { "@type": "Country", name: text[locale].country },
   };
 }
 
 // Global Organization + WebSite + Person + Service catalog for layout JSON-LD.
-export function buildGlobalSchemaGraph() {
-  const cityAreas = getCities().map((city) => ({ "@type": "City", name: city.name }));
+export function buildGlobalSchemaGraph(locale: Locale) {
+  const t = text[locale];
+  const services = [...getBranches(locale), ...getServicePages(locale)];
+  const cityAreas = getCities().map((city) => ({
+    "@type": "City",
+    name: localizeCityName(city.slug, city.name, locale),
+  }));
 
   return {
     "@context": "https://schema.org",
@@ -71,8 +122,8 @@ export function buildGlobalSchemaGraph() {
         url: SITE_URL,
         image: `${SITE_URL}/og/home.jpg`,
         logo: SITE_LOGO,
-        description: AGENCY_DEFINITION,
-        slogan: SITE_TAGLINE,
+        description: t.definition,
+        slogan: t.tagline,
         founder: { "@id": PERSON_ID },
         email: CONTACT_EMAIL,
         vatID: BTW_ID,
@@ -90,51 +141,50 @@ export function buildGlobalSchemaGraph() {
           "@type": "ContactPoint",
           contactType: "sales",
           email: CONTACT_EMAIL,
-          url: `${SITE_URL}/over-en-contact/`,
+          url: `${SITE_URL}${localizePath("/over-en-contact/", locale)}`,
           availableLanguage: ["nl", "en"],
         },
         areaServed: [
-          { "@type": "AdministrativeArea", name: "Provincie Utrecht" },
-          { "@type": "Country", name: "Nederland" },
+          { "@type": "AdministrativeArea", name: t.province },
+          { "@type": "Country", name: text[locale].country },
           ...cityAreas,
         ],
-        knowsAbout: KNOWS_ABOUT,
+        knowsAbout: KNOWS_ABOUT[locale],
         sameAs: [CONTACT_INSTAGRAM, CONTACT_LINKEDIN, CONTACT_GOOGLE],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           "@id": SERVICES_ID,
-          name: "Diensten Second Shot Media",
-          itemListElement: [...branches, ...servicePages].map((branch) => ({
+          name: t.catalog,
+          itemListElement: services.map((branch) => ({
             "@type": "Offer",
             itemOffered: { "@id": `${SITE_URL}${branch.href}#service` },
           })),
         },
       },
-      ...[...branches, ...servicePages].map(serviceNode),
+      ...services.map((service) => serviceNode(service, locale)),
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         url: SITE_URL,
         name: SITE_NAME,
-        description: AGENCY_DEFINITION,
+        description: t.definition,
         publisher: { "@id": ORG_ID },
-        inLanguage: "nl-NL",
+        inLanguage: Object.values(LANGUAGE_TAG),
       },
       {
         "@type": "Person",
         "@id": PERSON_ID,
         name: "Ivan Balkenende",
-        jobTitle: "Oprichter, fotograaf en videograaf",
+        jobTitle: t.jobTitle,
         hasCredential: ["A1/A3", "A2"].map((category) => ({
           "@type": "EducationalOccupationalCredential",
-          name: `EU-dronevliegbewijs ${category}`,
+          name: `${t.credential} ${category}`,
         })),
-        description:
-          "Oprichter van Second Shot Media. Fotograaf en videograaf met ervaring op meer dan 220 events, van stadsfeesten tot internationale events met 50.000 bezoekers.",
+        description: t.person,
         image: `${SITE_URL}/images/ivan-portret.jpg`,
         worksFor: { "@id": ORG_ID },
-        url: `${SITE_URL}/over-en-contact/`,
-        knowsAbout: KNOWS_ABOUT,
+        url: `${SITE_URL}${localizePath("/over-en-contact/", locale)}`,
+        knowsAbout: KNOWS_ABOUT[locale],
         sameAs: [CONTACT_LINKEDIN],
       },
     ],

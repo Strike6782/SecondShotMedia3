@@ -50,8 +50,6 @@ test("visitors keep getting HTML", async () => {
     const response = await get("/", accept);
     assert.equal(response.status, 200);
     assert.match(type(response), /^text\/html/, `Accept: ${accept}`);
-    // From headers() in next.config.ts. `next start` overwrites it on static pages, so only the live site can show it.
-    if (process.env.TEST_URL) assert.ok(varies(response).includes("accept"), `Vary bij Accept: ${accept}`);
     assert.match(await response.text(), /<html/);
   }
 });

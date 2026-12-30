@@ -31,21 +31,6 @@ const nextConfig: NextConfig = {
     // Dutch and English each have their own root layout, so the 404 page needs its own file.
     globalNotFound: true,
   },
-  async headers() {
-    // Pages also exist as Markdown (src/proxy.ts), so caches must keep the two apart. The other names are the ones
-    // Next.js sets itself.
-    return [
-      {
-        source: "/((?!api/|_next/|_vercel/|.*\\..*).*)",
-        headers: [
-          {
-            key: "Vary",
-            value: "Accept, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
-          },
-        ],
-      },
-    ];
-  },
   async redirects() {
     // Old URLs point to the closest current category.
     return [

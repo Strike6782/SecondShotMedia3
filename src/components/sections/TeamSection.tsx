@@ -35,7 +35,7 @@ const en: typeof nl = {
     "Ivan Balkenende is the founder of Second Shot Media. In 7 years he has covered more than 220 events, from city festivals to international events with 50,000 visitors.",
     "He is your point of contact on every job: he writes the proposal, briefs the team and is often behind the camera himself. For larger events he works with a regular pool of photographers, videographers and editors from all over the Netherlands. Everyone works to the same briefing and in the same style.",
   ],
-  tagline: "Every special moment deserves a second chance to shine.",
+  tagline: "Every special moment deserves a second shot to shine.",
   ivanAlt: "Ivan Balkenende with his camera at an event covered by Second Shot Media",
   teamAlt: "The Second Shot Media team with cameras at the WoTS trade show in Jaarbeurs Utrecht",
   teamCaption: "Ivan with part of the team at WoTS in Jaarbeurs Utrecht",

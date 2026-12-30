@@ -21,7 +21,7 @@ export const BUSINESS_CITY = "Utrecht";
 export const BUSINESS_COUNTRY = "NL";
 export const SITE_LOGO = `${SITE_URL}/images/logo-wordmark.png`;
 export const SITE_TAGLINE = "Elk bijzonder moment verdient een tweede kans om te schitteren.";
-export const SITE_TAGLINE_EN = "Every special moment deserves a second chance to shine.";
+export const SITE_TAGLINE_EN = "Every special moment deserves a second shot to shine.";
 
 export const AGENCY_TAGLINE = "Foto en video voor events";
 

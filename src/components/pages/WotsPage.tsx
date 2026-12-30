@@ -45,7 +45,7 @@ const nl = {
     { label: "Beursfotograaf en congresfotograaf", path: "/beurs-en-congresfotograaf/" },
     { label: "Videograaf in Utrecht", path: "/videograaf-utrecht/" },
     { label: "Aftermovie laten maken", path: "/aftermovie-laten-maken/" },
-    { label: "Eventfotograaf en videograaf in Utrecht", path: "/evenementen-fotograaf-videograaf-utrecht/" },
+    { label: "Eventfotograaf in Utrecht", path: "/evenementen-fotograaf-videograaf-utrecht/" },
   ],
   ctaTitle: "Uw beurs in beeld?",
 };
@@ -78,7 +78,7 @@ const en: typeof nl = {
     { label: "Trade show and conference photographer", path: "/beurs-en-congresfotograaf/" },
     { label: "Videographer in Utrecht", path: "/videograaf-utrecht/" },
     { label: "Event aftermovies", path: "/aftermovie-laten-maken/" },
-    { label: "Event photographer and videographer in Utrecht", path: "/evenementen-fotograaf-videograaf-utrecht/" },
+    { label: "Event photographer in Utrecht", path: "/evenementen-fotograaf-videograaf-utrecht/" },
   ],
   ctaTitle: "Want your trade show covered?",
 };

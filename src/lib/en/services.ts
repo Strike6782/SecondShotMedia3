@@ -241,6 +241,7 @@ export const serviceTexts: Record<string, BranchText> = {
       },
     ],
     related: [
+      { label: "Event photographer in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
       { label: "Videographer in Utrecht", href: "/videograaf-utrecht/" },
       { label: "Trade show and conference photographer", href: "/beurs-en-congresfotograaf/" },
       { label: "WoTS 2026 trade show at Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
@@ -261,7 +262,7 @@ export const serviceTexts: Record<string, BranchText> = {
     heroImageAlt: "The Second Shot Media team with cameras and microphone during the WoTS 2026 trade show in Jaarbeurs Utrecht",
     introTitle: "One event, video for months.",
     introParagraphs: [
-      "Second Shot Media is a videographer and photographer in Utrecht. We film trade shows, conferences, networking events, anniversaries and company parties. Beforehand we discuss what you will use the video for: looking back, recruiting participants for the next edition, internal communication or LinkedIn.",
+      "Second Shot Media is an event videographer in Utrecht. We film trade shows, conferences, networking events, anniversaries and company parties. Beforehand we discuss what you will use the video for: looking back, recruiting participants for the next edition, internal communication or LinkedIn.",
       "At Jaarbeurs in 2026 we made three videos for the WoTS trade show: a welcome video for visitors, a short aftermovie and an extended aftermovie. We also made the recap of Nico Campus and the video of DakAccent's anniversary party. You can watch them below.",
       "Founder Ivan Balkenende is your point of contact from first enquiry to delivery and is often behind the camera himself. When there are several rooms or a full programme, a team comes along that works from the same run sheet.",
     ],
@@ -271,7 +272,7 @@ export const serviceTexts: Record<string, BranchText> = {
       "Interviews with speakers, visitors and exhibitors",
       "Highlights of presentations and panel discussions",
       "Licensed music and one round of revisions",
-      "Photos and FPV drone footage as an extra",
+      "FPV drone footage as an extra",
     ],
     sections: [
       {
@@ -350,7 +351,7 @@ export const serviceTexts: Record<string, BranchText> = {
     related: [
       { label: "WoTS 2026 trade show at Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Event aftermovies", href: "/aftermovie-laten-maken/" },
-      { label: "Photographer in Utrecht", href: "/fotograaf-utrecht/" },
+      { label: "Event photographer in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
       { label: "FPV drone video", href: "/fpv-drone/" },
     ],
   },

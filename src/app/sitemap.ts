@@ -15,8 +15,8 @@ const PAGES: Record<string, string> = {
   "/": "2026-12-29",
   "/zakelijke-evenementen/": "2026-12-29",
   "/beurs-en-congresfotograaf/": "2026-12-29",
-  "/fotograaf-utrecht/": "2026-12-29",
-  "/videograaf-utrecht/": "2026-12-29",
+  "/fotograaf-utrecht/": "2026-12-30",
+  "/videograaf-utrecht/": "2026-12-30",
   "/aftermovie-laten-maken/": "2026-12-28",
   "/fpv-drone/": "2026-12-28",
   "/festivals/": "2026-12-28",
@@ -29,9 +29,12 @@ const PAGES: Record<string, string> = {
   "/werkgebied/": "2026-10-21",
   "/werken-bij/": "2026-10-30",
   "/algemene-voorwaarden/": "2026-10-21",
+  "/privacy/": "2026-12-30",
 };
 
 const CITIES_UPDATED = "2026-12-28";
+// Cities whose own texts changed later than that.
+const CITY_UPDATES: Record<string, string> = { utrecht: "2026-12-30" };
 
 // The English pages went online on this date. Raise it when English texts change.
 const ENGLISH_UPDATED = "2026-12-30";
@@ -62,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const cities: Page[] = getCities().map((city) => ({
     path: getCityPath(city.slug),
-    lastModified: CITIES_UPDATED,
+    lastModified: CITY_UPDATES[city.slug] ?? CITIES_UPDATED,
     images: (getCityContent(city.slug, "nl")?.work?.photos ?? []).map((photo) => imageUrl(`/gallery/${photo}`)),
   }));
 

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import path from "path";
+import { getCities } from "./src/lib/cities";
 
 // City pages removed in August 2026. Google may still know them, so they lead to the service area page.
 const REMOVED_CITIES =
@@ -20,9 +21,30 @@ const nextConfig: NextConfig = {
     imageSizes: [256, 384],
   },
   trailingSlash: true,
+  env: {
+    // src/proxy.ts cannot read steden.txt itself, so the build passes the city pages on.
+    CITY_SLUGS: getCities()
+      .map((city) => city.slug)
+      .join("|"),
+  },
   experimental: {
     // Dutch and English each have their own root layout, so the 404 page needs its own file.
     globalNotFound: true,
+  },
+  async headers() {
+    // Pages also exist as Markdown (src/proxy.ts), so caches must keep the two apart. The other names are the ones
+    // Next.js sets itself.
+    return [
+      {
+        source: "/((?!api/|_next/|_vercel/|.*\\..*).*)",
+        headers: [
+          {
+            key: "Vary",
+            value: "Accept, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          },
+        ],
+      },
+    ];
   },
   async redirects() {
     // Old URLs point to the closest current category.

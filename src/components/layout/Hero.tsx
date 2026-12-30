@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -69,10 +70,12 @@ export function Hero({
                 : "text-5xl sm:text-6xl lg:text-7xl"
             )}
           >
-            {title.split("\n").map((line) => (
-              <span key={line} className={cn("block", tall && "md:whitespace-nowrap")}>
-                {line}
-              </span>
+            {title.split("\n").map((line, index) => (
+              <Fragment key={line}>
+                {/* Invisible space: search engines otherwise read the sentences as one word. */}
+                {index > 0 && " "}
+                <span className={cn("block", tall && "md:whitespace-nowrap")}>{line}</span>
+              </Fragment>
             ))}
           </h1>
           <p className="lede max-w-2xl text-lg text-white/85 sm:text-xl">{subtitle}</p>

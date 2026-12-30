@@ -10,12 +10,14 @@ const nl = {
   services: "Diensten",
   follow: "Volg ons",
   terms: "Algemene voorwaarden",
+  privacy: "Privacy",
   kvk: "KvK",
   vat: "Btw-id",
   links: [
     { label: "Werkwijze", path: "/werkwijze/" },
     { label: "Over ons en contact", path: "/over-en-contact/" },
     { label: "Werkgebied", path: "/werkgebied/" },
+    { label: "Eventfotograaf Amsterdam", path: "/evenementen-fotograaf-videograaf-amsterdam/" },
     { label: "Eventfotograaf Utrecht", path: "/evenementen-fotograaf-videograaf-utrecht/" },
     { label: "Case: WoTS 2026", path: "/werk/wots-2026-jaarbeurs-utrecht/" },
     { label: "Fotograaf inhuren: gids", path: "/fotograaf-videograaf-inhuren/" },
@@ -29,6 +31,7 @@ const en: typeof nl = {
   services: "Services",
   follow: "Follow us",
   terms: "Terms and conditions",
+  privacy: "Privacy",
   kvk: "Chamber of Commerce (KvK)",
   vat: "VAT ID",
   links: [
@@ -110,9 +113,14 @@ export function Footer({ locale }: { locale: Locale }) {
           <p suppressHydrationWarning>
             &copy; {new Date().getFullYear()} Second Shot Media, Utrecht. {t.kvk} {KVK}. {t.vat} {BTW_ID}
           </p>
-          <Link href={localizePath("/algemene-voorwaarden/", locale)} className="hover:text-ink-foreground">
-            {t.terms}
-          </Link>
+          <div className="flex gap-6">
+            <Link href={localizePath("/privacy/", locale)} className="hover:text-ink-foreground">
+              {t.privacy}
+            </Link>
+            <Link href={localizePath("/algemene-voorwaarden/", locale)} className="hover:text-ink-foreground">
+              {t.terms}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

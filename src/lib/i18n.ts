@@ -26,6 +26,7 @@ export const EN_PATHS: Record<string, string> = {
   "/werkgebied/": "/en/service-area/",
   "/werken-bij/": "/en/work-with-us/",
   "/algemene-voorwaarden/": "/en/terms-and-conditions/",
+  "/privacy/": "/en/privacy/",
 };
 
 const NL_PATHS = Object.fromEntries(Object.entries(EN_PATHS).map(([nl, en]) => [en, nl]));
@@ -64,6 +65,17 @@ export function localizePath(dutchPath: string, locale: Locale): string {
   // Fails the build instead of sending English visitors to a missing page.
   if (!english) throw new Error(`Geen Engelse pagina voor ${path}: voeg die toe aan EN_PATHS in src/lib/i18n.ts`);
   return hash ? `${english}#${hash}` : english;
+}
+
+/** The Dutch path of an existing page in either language, or undefined if there is no such page. */
+export function getDutchPath(pathname: string, citySlugs: Set<string>): string | undefined {
+  const dutch = pathname.startsWith("/en/") ? findDutchPath(pathname) : pathname;
+  if (!dutch) return undefined;
+  const exists = dutch.startsWith(NL_CITY_PREFIX)
+    ? citySlugs.has(dutch.slice(NL_CITY_PREFIX.length, -1))
+    : Object.hasOwn(EN_PATHS, dutch);
+  // The second check rejects mixed addresses, such as the Dutch city name in an English path.
+  return exists && (dutch === pathname || findEnglishPath(dutch) === pathname) ? dutch : undefined;
 }
 
 /** The same page in the other language, for the language switch. Unknown pages lead to the homepage. */

@@ -57,3 +57,5 @@ next-env.d.ts
 !/reels-incoming/reels.json
 # generated responsive image variants (scripts/build-image-variants.mjs)
 /public/_img/
+# generated Markdown versions of the pages (scripts/build-markdown.mjs)
+/public/_md/

@@ -10,8 +10,10 @@
     "dev": "next dev --webpack",
     "prebuild": "node scripts/build-image-variants.mjs",
     "build": "next build",
+    "postbuild": "node scripts/build-markdown.mjs",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test tests/*.test.mjs",
     "gallery:optimize": "node scripts/optimize-gallery.mjs",
     "reels:optimize": "node scripts/optimize-reels.mjs",
     "images:variants": "node scripts/build-image-variants.mjs"
@@ -39,6 +41,7 @@
     "ffmpeg-static": "^5.2.0",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
+    "turndown": "^7.2.5",
     "typescript": "^5"
   }
 }

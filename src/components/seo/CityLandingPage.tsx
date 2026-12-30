@@ -75,7 +75,11 @@ export async function CityLandingPage({ locale, cityName, citySlug }: CityLandin
     <div className="flex flex-col">
       <PageStructuredData breadcrumbs={breadcrumbs} faqs={faqs} />
 
-      <Hero locale={locale} title={t.heroTitle(cityName)} subtitle={getCityDefinition(cityName)} />
+      <Hero
+        locale={locale}
+        title={localContent?.heroTitle ?? t.heroTitle(cityName)}
+        subtitle={localContent?.heroSubtitle ?? getCityDefinition(cityName)}
+      />
 
       <section className="container max-w-screen-2xl py-20 md:py-28">
         <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">

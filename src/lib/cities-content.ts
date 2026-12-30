@@ -12,6 +12,9 @@ export type CityContent = {
   localProof?: string;
   /** Well-known event venues in the city, mentioned as examples (not as past clients). */
   venues?: string[];
+  /** Replaces the standard heading and introduction at the top of the page. */
+  heroTitle?: string;
+  heroSubtitle?: string;
   seoTitle?: string;
   seoDescription?: string;
   /** Work made in this city. Photos as "folder/file.jpg", videos by id from content/portfolio.json. */
@@ -33,9 +36,13 @@ const cityContentMap: Record<string, CityContent> = {
     localProof:
       "Vanuit Utrecht werken wij voor beurzen in de Jaarbeurs, congressen en bedrijfsfeesten in de stad. Kort op de bal, ook bij vroege opbouw.",
     venues: ["de Jaarbeurs", "Munthuys", "TivoliVredenburg", "het Beatrix Theater"],
-    seoTitle: "Eventfotograaf en videograaf in Utrecht voor beurs en congres",
+    // This page is about photography; /videograaf-utrecht/ is the one for video. That keeps them from competing in Google.
+    heroTitle: "Eventfotograaf in Utrecht",
+    heroSubtitle:
+      "Fotografie van beurzen, congressen, bedrijfsfeesten en festivals in Utrecht. De eerste foto's nog dezelfde dag, het volledige album binnen 24 uur.",
+    seoTitle: "Eventfotograaf Utrecht voor beurs, congres en bedrijfsfeest",
     seoDescription:
-      "Eventfotograaf en videograaf in Utrecht voor beurzen, congressen en feesten, zoals vakbeurs WoTS in de Jaarbeurs. Foto en video, album binnen 24 uur.",
+      "Eventfotograaf in Utrecht voor beurzen, congressen en bedrijfsfeesten, zoals vakbeurs WoTS in de Jaarbeurs. Eerste foto's dezelfde dag, album binnen 24 uur.",
     work: {
       intro:
         "In de Jaarbeurs legden wij in 2026 vakbeurs WoTS vast, in foto en video. Een selectie van de beursvloer en de aftermovie.",
@@ -69,16 +76,16 @@ const cityContentMap: Record<string, CityContent> = {
         ],
       },
       {
-        title: "Eventfotograaf in Utrecht",
+        title: "Uw eventfotograaf in Utrecht",
         paragraphs: [
           "Utrecht is onze thuisbasis. Vanuit de stad zijn wij snel op locatie, ook als de opbouw vroeg begint. Wij fotograferen beurzen, congressen, seminars, netwerkborrels, jubilea en personeelsfeesten, rustig en zonder flits waar dat kan.",
           "U ontvangt dezelfde dag een eerste selectie en binnen 24 uur het volledige album. Bij meerdere zalen of hallen tegelijk zetten wij per locatie een fotograaf in, met één aanspreekpunt voor u.",
         ],
       },
       {
-        title: "Videograaf in Utrecht",
+        title: "Ook video erbij?",
         paragraphs: [
-          "Voor video maken wij aftermovies, recaps, sprekershighlights, interviews en verticale reels. Wilt u uw locatie of event in één vloeiend shot laten zien, dan vliegen wij met een FPV-drone, als de regels en de plek dat toelaten.",
+          "Naast de foto's maken wij aftermovies, recaps, interviews en verticale reels. Wilt u uw locatie of event in één vloeiend shot laten zien, dan vliegen wij met een FPV-drone, als de regels en de plek dat toelaten.",
           "Foto en video boekt u los of samen. Bij een combinatie werken fotograaf en videograaf volgens hetzelfde draaiboek, zodat zij elkaar niet in de weg staan.",
         ],
       },

@@ -8,9 +8,12 @@ export const cityTexts: Record<string, CityText> = {
     localProof:
       "From Utrecht we work for trade shows at Jaarbeurs, and conferences and company parties in the city. Always close by, even for an early build-up.",
     venues: ["Jaarbeurs", "Munthuys", "TivoliVredenburg", "the Beatrix Theater"],
-    seoTitle: "Event photographer and videographer in Utrecht",
+    heroTitle: "Event photographer in Utrecht",
+    heroSubtitle:
+      "Photography of trade shows, conferences, company parties and festivals in Utrecht. The first photos the same day, the full album within 24 hours.",
+    seoTitle: "Event photographer in Utrecht for trade shows and conferences",
     seoDescription:
-      "Event photographer and videographer in Utrecht for trade shows, conferences and parties, such as WoTS at Jaarbeurs. Photo and video, album within 24 hours.",
+      "Event photographer in Utrecht for trade shows, conferences and company parties, such as WoTS at Jaarbeurs. First photos the same day, album within 24 hours.",
     workIntro:
       "In 2026 we covered the WoTS trade show at Jaarbeurs in photo and video. A selection from the show floor, and the aftermovie.",
     sections: [
@@ -36,16 +39,16 @@ export const cityTexts: Record<string, CityText> = {
         ],
       },
       {
-        title: "Event photographer in Utrecht",
+        title: "Your event photographer in Utrecht",
         paragraphs: [
           "Utrecht is our home base. From the city we reach your venue quickly, even when build-up starts early. We photograph trade shows, conferences, seminars, networking events, anniversaries and company parties, discreetly and without flash where possible.",
           "You receive a first selection the same day and the full album within 24 hours. When several rooms or halls run at the same time, we assign a photographer to each one, with a single point of contact for you.",
         ],
       },
       {
-        title: "Event videographer in Utrecht",
+        title: "Video as well?",
         paragraphs: [
-          "For video we make aftermovies, recaps, speaker highlights, interviews and vertical reels. If you want to show your venue or event in one smooth shot, we fly an FPV drone, where the rules and the location allow it.",
+          "Alongside the photos we make aftermovies, recaps, interviews and vertical reels. If you want to show your venue or event in one smooth shot, we fly an FPV drone, where the rules and the location allow it.",
           "You can book photo and video separately or together. For a combination, photographer and videographer work from the same run sheet, so they do not get in each other's way.",
         ],
       },

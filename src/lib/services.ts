@@ -300,6 +300,7 @@ const servicePages: ServicePageConfig[] = [
       },
     ],
     related: [
+      { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
       { label: "Videograaf in Utrecht", href: "/videograaf-utrecht/" },
       { label: "Beursfotograaf en congresfotograaf", href: "/beurs-en-congresfotograaf/" },
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
@@ -324,7 +325,7 @@ const servicePages: ServicePageConfig[] = [
     heroPortrait: true,
     introTitle: "Eén evenement, video voor maanden.",
     introParagraphs: [
-      "Second Shot Media is videograaf en fotograaf in Utrecht. Wij filmen beurzen, congressen, netwerkbijeenkomsten, jubilea en bedrijfsfeesten. Vooraf bespreken wij waar u de video voor gebruikt: terugblikken, deelnemers werven voor de volgende editie, interne communicatie of LinkedIn.",
+      "Second Shot Media is videograaf in Utrecht voor zakelijke evenementen. Wij filmen beurzen, congressen, netwerkbijeenkomsten, jubilea en bedrijfsfeesten. Vooraf bespreken wij waar u de video voor gebruikt: terugblikken, deelnemers werven voor de volgende editie, interne communicatie of LinkedIn.",
       "In de Jaarbeurs maakten wij in 2026 drie video's voor vakbeurs WoTS: een welkomstvideo voor bezoekers, een korte aftermovie en een uitgebreide aftermovie. Ook maakten wij de recap van Nico Campus en de video van het jubileumfeest van DakAccent. U bekijkt ze hieronder.",
       "Oprichter Ivan Balkenende is van aanvraag tot levering uw aanspreekpunt en staat vaak zelf achter de camera. Bij meerdere zalen of een vol programma komt er een team mee dat met hetzelfde draaiboek werkt.",
     ],
@@ -334,7 +335,7 @@ const servicePages: ServicePageConfig[] = [
       "Interviews met sprekers, bezoekers en exposanten",
       "Highlights van presentaties en panelgesprekken",
       "Gelicenseerde muziek en één revisieronde",
-      "Foto's en FPV-dronebeelden als aanvulling",
+      "FPV-dronebeelden als aanvulling",
     ],
     sections: [
       {
@@ -415,7 +416,7 @@ const servicePages: ServicePageConfig[] = [
     related: [
       { label: "Vakbeurs WoTS 2026 in de Jaarbeurs", href: "/werk/wots-2026-jaarbeurs-utrecht/" },
       { label: "Aftermovie laten maken", href: "/aftermovie-laten-maken/" },
-      { label: "Fotograaf in Utrecht", href: "/fotograaf-utrecht/" },
+      { label: "Eventfotograaf in Utrecht", href: "/evenementen-fotograaf-videograaf-utrecht/" },
       { label: "FPV-dronevideo", href: "/fpv-drone/" },
     ],
   },
